@@ -232,6 +232,17 @@ hide:
     
   </p>
   
+  <img src="https://avatars.githubusercontent.com/jtcarrion" alt="Jackson Carrion" class="avatar-img">  
+  <p style="text-align: center;">
+    <b><a href="https://github.com/jtcarrion" target="_blank">Jackson Carrion</a></b><br>
+    
+    <a href="https://github.com/teamtomo/teamtomo">teamtomo</a>, 
+    
+    <a href="https://github.com/teamtomo/starfile">starfile</a>
+    
+    
+  </p>
+  
   <img src="https://avatars.githubusercontent.com/uermel" alt="Utz Ermel" class="avatar-img">  
   <p style="text-align: center;">
     <b><a href="https://github.com/uermel" target="_blank">Utz Ermel</a></b><br>
@@ -488,15 +499,6 @@ hide:
   <img src="https://avatars.githubusercontent.com/MrCurtis" alt="MrCurtis" class="avatar-img">  
   <p style="text-align: center;">
     <b><a href="https://github.com/MrCurtis" target="_blank">MrCurtis</a></b><br>
-    
-    <a href="https://github.com/teamtomo/starfile">starfile</a>
-    
-    
-  </p>
-  
-  <img src="https://avatars.githubusercontent.com/jtcarrion" alt="Jackson Carrion" class="avatar-img">  
-  <p style="text-align: center;">
-    <b><a href="https://github.com/jtcarrion" target="_blank">Jackson Carrion</a></b><br>
     
     <a href="https://github.com/teamtomo/starfile">starfile</a>
     
