@@ -640,6 +640,15 @@ hide:
     
   </p>
   
+  <img src="https://avatars.githubusercontent.com/bingdongni" alt="cuteNBD" class="avatar-img">  
+  <p style="text-align: center;">
+    <b><a href="https://github.com/bingdongni" target="_blank">cuteNBD</a></b><br>
+    
+    <a href="https://github.com/teamtomo/teamtomo">teamtomo</a>
+    
+    
+  </p>
+  
 </div>
 
 <style>
