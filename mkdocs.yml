@@ -12,9 +12,6 @@ copyright: Copyright &copy; 2024 - 2025 teamtomo
 
 nav:
   - teamtomo.org: index.md
-  - input/output: site/io_packages.md
-  - primitives: site/primitives.md
-  - algorithms: site/algorithms.md
   - docs: https://teamtomo.org/docs/
 #  - applications: site/applications.md
 #  - story: site/story.md
@@ -84,6 +81,12 @@ plugins:
   - gen-files:
       scripts:
         - src/dynamic/contributors.py
+  # the package lists moved to the documentation site
+  - redirects:
+      redirect_maps:
+        site/io_packages.md: https://teamtomo.org/docs/io/
+        site/primitives.md: https://teamtomo.org/docs/primitives/
+        site/algorithms.md: https://teamtomo.org/docs/algorithms/
 
 extra_css:
   - stylesheets/extra.css
