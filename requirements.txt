@@ -1,4 +1,5 @@
 # python dependencies for building the site
-mkdocs-material
-mkdocs-gen-files
-mkdocs-redirects
+zensical==0.1.4
+# used by src/dynamic/ (contributors and citing pages, see update-team.yml)
+jinja2
+requests
