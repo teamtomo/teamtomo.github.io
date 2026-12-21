@@ -38,3 +38,6 @@ jobs:
           publish_dir: ./site
           github_token: ${{ secrets.GITHUB_TOKEN }}
           cname: teamtomo.org
+          # /docs is published here by teamtomo/teamtomo's Docs workflow;
+          # without this, every rebuild of the website deletes it.
+          keep_files: true

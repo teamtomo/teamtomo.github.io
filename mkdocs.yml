@@ -15,6 +15,7 @@ nav:
   - input/output: site/io_packages.md
   - primitives: site/primitives.md
   - algorithms: site/algorithms.md
+  - docs: https://teamtomo.org/docs/
 #  - applications: site/applications.md
 #  - story: site/story.md
   - team: site/team.md
