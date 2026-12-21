@@ -16,11 +16,11 @@ function initializeCards() {
 
       const cardContent = this.textContent;
       if (cardContent.includes('Input/Output')) {
-        url = '/site/io_packages';
+        url = '/docs/io/';
       } else if (cardContent.includes('Primitives')) {
-        url = '/site/primitives';
+        url = '/docs/primitives/';
       } else if (cardContent.includes('Algorithms')) {
-        url = '/site/algorithms';
+        url = '/docs/algorithms/';
       }
 
       window.location.href = url;
