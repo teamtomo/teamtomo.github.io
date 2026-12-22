@@ -7716,8 +7716,8 @@ Cut <code>vX.Y.Zrc1</code>, confirm every package landed, then cut <code>vX.Y.Z<
 A release candidate exercises the identical code path against real PyPI, and pre-releases are ignored by default <code>pip install</code>.</p>
 <h3 id="adding-a-new-package">Adding a new package<a class="headerlink" href="#adding-a-new-package" title="Permanent link">&para;</a></h3>
 <p>A package that has never been published needs a <strong>pending publisher</strong> registered on
-PyPI <em>before</em> its first release, otherwise its first upload fails with a 403 that
-<code>skip-existing</code> will not mask.
+PyPI <em>before</em> its first upload, otherwise the upload fails with
+<code>400 Non-user identities cannot create new projects</code>, which <code>skip-existing</code> does not mask.
 At <a href="https://pypi.org/manage/account/publishing/">https://pypi.org/manage/account/publishing/</a>:</p>
 <table>
 <thead>
@@ -7746,11 +7746,31 @@ At <a href="https://pypi.org/manage/account/publishing/">https://pypi.org/manage
 </tbody>
 </table>
 <p>The preflight lists every package that still needs this.</p>
-<p>A registered pending publisher does not create the project, so the package keeps
-404ing on PyPI until its first upload and the preflight keeps failing on it. Once
-every listed package is registered, pass <code>--new-packages-registered</code> to
-<code>coordinated_release.sh</code> or <code>release_preflight.py</code> (or tick the matching box in
-"Release Check"). The packages are then reported as warnings instead of failures.</p>
+<p><strong>Only one new package can be pending at a time.</strong>
+PyPI allows a single pending publisher per owner, repository, workflow and environment
+(<a href="https://github.com/pypi/warehouse/issues/16920">pypi/warehouse#16920</a>), and every
+TeamTomo package shares all four.
+PyPI refuses a second registration until the first one has been used by an upload, which
+turns it into a normal publisher and frees the slot.
+With several new packages, bootstrap them during the release candidate:</p>
+<ol>
+<li>Register a pending publisher for one new package.
+   Copy the project name from its <code>pyproject.toml</code>: a pending publisher with a misspelled
+   name is still used by the next upload, creates an empty project under the wrong name,
+   and fails the upload with the same 400. Delete that project to undo it.</li>
+<li>Cut the release candidate with <code>--new-packages-registered</code> (see below).
+   That package publishes. The other new packages fail with the 400 above, so the
+   <code>teamtomo</code> meta-package and the Record job are skipped.</li>
+<li>For each remaining new package, register its pending publisher, then rerun its failed
+   <code>Publish &lt;package&gt;</code> job (<code>gh run rerun --job &lt;job-id&gt;</code>).
+   GitHub reruns the dependent jobs too, so once the last package publishes, the
+   meta-package and Record run.</li>
+</ol>
+<p>A pending publisher does not create the project, so a new package keeps returning 404
+on PyPI until its first upload, and the preflight fails on it.
+Pass <code>--new-packages-registered</code> to <code>coordinated_release.sh</code> or <code>release_preflight.py</code>
+(or tick the matching box in "Release Check") to report these packages as warnings
+instead of failures.</p>
 <h3 id="holding-a-package-back">Holding a package back<a class="headerlink" href="#holding-a-package-back" title="Permanent link">&para;</a></h3>
 <p>Set the following in that package's <code>pyproject.toml</code>.
 It will still be tested, but will not be tagged or published:</p>
