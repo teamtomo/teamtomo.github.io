@@ -7696,7 +7696,8 @@
 <li>All three CI legs are green,</li>
 <li>No tags for the desired version already exist,</li>
 <li>No package declares a direct URL dependency, and</li>
-<li>Every package exists on PyPI with the target version still free.</li>
+<li>Every package exists on PyPI with the target version still free
+  (see <a href="#adding-a-new-package">Adding a new package</a> for first releases).</li>
 </ul>
 <h2 id="single-package-release">Single package release<a class="headerlink" href="#single-package-release" title="Permanent link">&para;</a></h2>
 <p>For an independent patch release (see <code>package-versioning-policy.md</code>), push that package's tag directly:</p>
@@ -7708,7 +7709,7 @@
 <p>Run the preflight and fix anything it reports:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># On demand, from the Actions tab: "Release Check", with the target version.</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># Or locally:</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>python3<span class="w"> </span>.github/scripts/release_preflight.py<span class="w"> </span><span class="m">0</span>.6.0
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>uv<span class="w"> </span>run<span class="w"> </span>--no-project<span class="w"> </span>--python<span class="w"> </span><span class="s2">"&gt;=3.11"</span><span class="w"> </span>python<span class="w"> </span>.github/scripts/release_preflight.py<span class="w"> </span><span class="m">0</span>.6.0
 </span></code></pre></div>
 <p><strong>Rehearse final releases with a release candidate first.</strong>
 Cut <code>vX.Y.Zrc1</code>, confirm every package landed, then cut <code>vX.Y.Z</code>.
@@ -7745,6 +7746,11 @@ At <a href="https://pypi.org/manage/account/publishing/">https://pypi.org/manage
 </tbody>
 </table>
 <p>The preflight lists every package that still needs this.</p>
+<p>A registered pending publisher does not create the project, so the package keeps
+404ing on PyPI until its first upload and the preflight keeps failing on it. Once
+every listed package is registered, pass <code>--new-packages-registered</code> to
+<code>coordinated_release.sh</code> or <code>release_preflight.py</code> (or tick the matching box in
+"Release Check"). The packages are then reported as warnings instead of failures.</p>
 <h3 id="holding-a-package-back">Holding a package back<a class="headerlink" href="#holding-a-package-back" title="Permanent link">&para;</a></h3>
 <p>Set the following in that package's <code>pyproject.toml</code>.
 It will still be tested, but will not be tagged or published:</p>
