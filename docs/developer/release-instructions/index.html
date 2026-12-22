@@ -7777,8 +7777,12 @@ It will still be tested, but will not be tagged or published:</p>
 <div class="language-toml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[tool.teamtomo]</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">publish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </span></code></pre></div>
-<p>If you hold back a package that the root <code>teamtomo</code> meta-package depends on, remove it
-from the root <code>dependencies</code> too, or <code>pip install teamtomo</code> will not resolve.</p>
+<p>Keep a held-back package in the root <code>dependencies</code> if an earlier version is on PyPI:
+<code>pip install teamtomo</code> then resolves to that version.
+Deploy tests the <code>teamtomo</code> meta-package by running every package's tests with only the
+root dependencies installed, so removing it from there fails that step.
+A package that has never been published cannot be in the root <code>dependencies</code> while held
+back, because <code>pip install teamtomo</code> would not resolve.</p>
 <h2 id="citationcff">CITATION.cff<a class="headerlink" href="#citationcff" title="Permanent link">&para;</a></h2>
 <p>The author list is refreshed by the <code>Update CITATION authors</code> workflow, which runs monthly and opens a pull request.
 It is deliberately <strong>not</strong> part of the release path: it used to run mid-release and could abort a release before any package was tagged.</p>
