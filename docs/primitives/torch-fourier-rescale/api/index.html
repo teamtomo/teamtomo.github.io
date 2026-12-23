@@ -8112,8 +8112,10 @@ without shifting it.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The rescaled DFT. When cropping it may be a (non-contiguous) view of
-<code>dft</code>: clone it before modifying either in place.</p>
+                <p>The rescaled DFT, which is the rfft of a real image: an even target
+dimension's Nyquist frequency is its own negative, so where both of its
+signs are stored they are averaged. It is a new tensor, or <code>dft</code> itself
+if the shape does not change.</p>
               </div>
             </td>
           </tr>
@@ -8238,8 +8240,10 @@ without shifting it.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The rescaled DFT. When cropping it may be a (non-contiguous) view of
-<code>dft</code>: clone it before modifying either in place.</p>
+                <p>The rescaled DFT, which is the rfft of a real image: an even target
+dimension's Nyquist frequency is its own negative, so where both of its
+signs are stored they are averaged. It is a new tensor, or <code>dft</code> itself
+if the shape does not change.</p>
               </div>
             </td>
           </tr>
