@@ -7459,6 +7459,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changed-in-080" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed in 0.8.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changed-in-070" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -7654,6 +7665,17 @@
 </span></code></pre></div>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
 <p>See the <a href="#example-gallery"><code>examples/</code></a> folder for scripts showing how to load a tilt series, reconstruct subvolumes and tomograms, and save the result.</p>
+<h2 id="changed-in-080">Changed in 0.8.0<a class="headerlink" href="#changed-in-080" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Requires <code>torch-fourier-slice&gt;=0.8.0</code>.</li>
+<li>The gridding correction is the separable trilinear one,
+  <code>sinc²(kz)·sinc²(ky)·sinc²(kx)</code>, which matches the insertion's interpolation,
+  instead of <code>sinc²(|k|)</code>. Results change by up to 3%, towards the corners of
+  each subvolume, and are the same along the axes.</li>
+<li><code>reconstruct_subvolume</code> and <code>reconstruct_tomogram</code> take a keyword-only
+  <code>gridding_correction</code> option (default <code>True</code>). Turn it off for networks
+  trained on uncorrected subvolumes, such as MissAlignment's.</li>
+</ul>
 <h2 id="changed-in-070">Changed in 0.7.0<a class="headerlink" href="#changed-in-070" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requires <code>torch-fourier-slice&gt;=0.7.0</code>.</li>

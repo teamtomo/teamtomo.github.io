@@ -2301,6 +2301,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#torch_fourier_slice._gridding.gridding_correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;gridding_correction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#torch_fourier_slice.insertion.insert_central_lines_rfft_2d" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -7875,6 +7886,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#torch_fourier_slice._gridding.gridding_correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;gridding_correction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#torch_fourier_slice.insertion.insert_central_lines_rfft_2d" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10063,6 +10085,154 @@ use a flat central slice.</p>
     <div class="doc doc-contents first">
 
         <p>Backend in effect here: <code>"auto"</code>, <code>"reference"</code> or <code>"mojo"</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="torch_fourier_slice._gridding.gridding_correction" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">gridding_correction</span>
+
+
+<a href="#torch_fourier_slice._gridding.gridding_correction" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">gridding_correction</span><span class="p">(</span><span class="n">sidelength</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n">interpolation</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s1">'linear'</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ndim</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">crop</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>De-apodization array for an interpolation kernel.</p>
+<p>Divide a centred real-space volume (<code>ndim=3</code>) or image (<code>ndim=2</code>) by
+this to undo the apodization that inserting into, or extracting from, its
+DFT with <code>interpolation</code> imposes. Built as an outer product of the
+per-axis 1D transform, so it never materialises a coordinate grid.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>sidelength</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Side of the (padded) box the DFT was interpolated in; sets the
+frequencies, <code>fftshift(fftfreq(sidelength))</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>interpolation</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"linear"</code> or <code>"cubic"</code>, the kernel the insertion or extraction
+used.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;linear&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>device</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a> | <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Device of the returned array.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ndim</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of spatial dimensions, 2 or 3.</p>
+              </div>
+            </td>
+            <td>
+                  <code>3</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>crop</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Return only the central <code>crop</code> samples per axis, with the box centre
+<code>sidelength // 2</code> at <code>crop // 2</code>: the correction for a padded
+reconstruction cropped back to <code>crop</code> after the inverse transform,
+evaluated at crop size. <code>None</code> returns the whole box.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>(n,) * ndim</code> correction, <code>n</code> being <code>crop</code> or <code>sidelength</code>,
+equal to 1 at the centre.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>
@@ -12677,7 +12847,9 @@ kernels, so they are available to any order and under <code>torch.func</code>.</
 <p><code>torch_fourier_slice</code> falls back to this implementation when the Mojo
 kernels can't be used (see <code>torch_fourier_slice.backend</code>). It is also the
 reference the kernels are tested against.</p>
-<p>The code itself is in <code>_slice.py</code>, <code>_line.py</code> and <code>_rfft.py</code>.</p>
+<p>The code itself is in <code>_slice.py</code>, <code>_line.py</code> and <code>_rfft.py</code>.
+<code>gridding_correction</code> has no backend and is re-exported as it is, so it is
+not in <code>__all__</code>, which lists the pinned functions.</p>
 
 
 

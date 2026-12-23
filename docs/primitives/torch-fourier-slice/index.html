@@ -7532,6 +7532,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changed-in-080" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed in 0.8.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changed-in-070" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -7950,6 +7961,13 @@ backend, with a <code>MojoFallbackWarning</code>.</p>
 </span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="n">projections</span> <span class="o">=</span> <span class="n">project_3d_to_2d_multichannel</span><span class="p">(</span><span class="n">volume</span><span class="p">,</span> <span class="n">rotation_matrices</span><span class="p">)</span>
 </span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="c1"># shape is (10, 5, 30, 30)</span>
 </span></code></pre></div>
+<h2 id="changed-in-080">Changed in 0.8.0<a class="headerlink" href="#changed-in-080" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>gridding_correction()</code> is public: the correction the real-space functions
+  divide by, for code that calls the Fourier-space functions directly. Its
+  <code>crop</code> option returns only the central crop of a padded box, for a
+  reconstruction cropped after the inverse transform.</li>
+</ul>
 <h2 id="changed-in-070">Changed in 0.7.0<a class="headerlink" href="#changed-in-070" title="Permanent link">&para;</a></h2>
 <p>The Mojo kernels are now the backend of the whole package, with the same
 operations in plain torch as the fallback (see <a href="#backends">Backends</a>). Until 0.7.0
