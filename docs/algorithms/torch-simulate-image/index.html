@@ -7620,39 +7620,60 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>            → fluence scaling → Poisson noise → DQE → micrograph
 </span></code></pre></div>
 <h2 id="specimen-tilt">Specimen tilt<a class="headerlink" href="#specimen-tilt" title="Permanent link">&para;</a></h2>
-<p><code>tilt_volume</code> implements the cryo-ET stage geometry, <code>Rz(detector_rotation) @ Ry(tilt)</code>, as a
-single resample:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_simulate_image</span><span class="w"> </span><span class="kn">import</span> <span class="n">tilt_volume</span>
+<p><code>tilted_multislice</code> simulates the exit wave of a tilted specimen in the cryo-ET stage
+geometry, <code>Rz(detector_rotation) @ Ry(tilt)</code>. It cuts slices perpendicular to the beam
+straight from the untilted volume, adding slices as the tilt grows, so a slab is never
+clipped by a fixed box; <code>fill_value</code> is a layer of ice that extends past the box in x
+and y. It returns the exit wave and the distance from the volume centre to the exit
+plane, which moves with the tilt; add it to the defocus to keep focus on the specimen
+centre:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_simulate_image</span><span class="w"> </span><span class="kn">import</span> <span class="n">CtfConfig</span><span class="p">,</span> <span class="n">tilted_multislice</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">tilted</span> <span class="o">=</span> <span class="n">tilt_volume</span><span class="p">(</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">volume</span><span class="p">,</span>                        <span class="c1"># (d, h, w) electrostatic potential, zyx</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">tilt_deg</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span>                 <span class="c1"># stage tilt about y</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">detector_rotation_deg</span><span class="o">=-</span><span class="mf">5.0</span><span class="p">,</span>    <span class="c1"># tilt-axis angle as recorded in an mdoc, from +y</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">fill_value</span><span class="o">=</span><span class="mf">3.6</span><span class="p">,</span>                <span class="c1"># pad out-of-bounds voxels with bulk ice</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">exit_wave</span><span class="p">,</span> <span class="n">exit_z</span> <span class="o">=</span> <span class="n">tilted_multislice</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">potential</span><span class="p">,</span>                     <span class="c1"># (d, h, w) untilted potential, zyx</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">512</span><span class="p">),</span>                    <span class="c1"># detector (H, W), centred on the tilt axis</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">tilt_deg</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">pixel_size</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">voltage</span><span class="o">=</span><span class="mf">300.0</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">detector_rotation_deg</span><span class="o">=-</span><span class="mf">5.0</span><span class="p">,</span>    <span class="c1"># tilt-axis angle as recorded in an mdoc, from +y</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">fill_value</span><span class="o">=</span><span class="mf">3.6</span><span class="p">,</span>                <span class="c1"># bulk ice potential, in volts</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">)</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">ctf</span> <span class="o">=</span> <span class="n">CtfConfig</span><span class="p">(</span><span class="n">defocus_um</span><span class="o">=</span><span class="mf">3.0</span> <span class="o">+</span> <span class="n">exit_z</span> <span class="o">/</span> <span class="mf">1e4</span><span class="p">,</span> <span class="n">voltage_kv</span><span class="o">=</span><span class="mf">300.0</span><span class="p">)</span>
 </span></code></pre></div>
 <p>The tilt axis is <strong>y</strong>, as in <code>torch_tilt_series.TiltSeries</code>, so a reconstruction of the
 simulated tilt series shares a frame with the input volume.</p>
+<p>Propagators that need the tilted volume itself (<code>projection</code>, <code>firstborn</code> and <code>rytov</code> in
+<code>torch-scattering</code>) can use <code>tilt_volume</code>, which applies the same geometry as one resample
+inside the input's box. At high tilt that clips a thin box, so prefer
+<code>tilted_multislice</code> for multislice:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_simulate_image</span><span class="w"> </span><span class="kn">import</span> <span class="n">tilt_volume</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">tilted</span> <span class="o">=</span> <span class="n">tilt_volume</span><span class="p">(</span><span class="n">volume</span><span class="p">,</span> <span class="n">tilt_deg</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">detector_rotation_deg</span><span class="o">=-</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mf">3.6</span><span class="p">)</span>
+</span></code></pre></div>
+<p>The box sets the cost: slices grow as <code>d / cos(tilt) + w * tan(tilt)</code>, so a box only as
+thick as the specimen layer is the main saving. For particles beyond the detector to tilt
+into view at high tilt, make the box wider in x than the detector given as <code>detector_shape</code>; only beam paths
+that reach the detector are propagated.</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
 <p>Minimal API usage (voltage lives on <code>CtfConfig</code> and is reused for dose
 weighting / aperture / envelopes):</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_simulate_image</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">CtfConfig</span><span class="p">,</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">FluenceConfig</span><span class="p">,</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">MicrographSimulationConfig</span><span class="p">,</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">PoissonConfig</span><span class="p">,</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">simulate_micrograph</span><span class="p">,</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">exit_wave</span> <span class="o">=</span> <span class="o">...</span>  <span class="c1"># complex tensor (..., H, W) from torch_scattering.multislice</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MicrographSimulationConfig</span><span class="p">(</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">pixel_size</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">ctf</span><span class="o">=</span><span class="n">CtfConfig</span><span class="p">(</span><span class="n">defocus_um</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">voltage_kv</span><span class="o">=</span><span class="mf">300.0</span><span class="p">),</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">fluence</span><span class="o">=</span><span class="n">FluenceConfig</span><span class="p">(</span><span class="n">dose_e_per_A2</span><span class="o">=</span><span class="mf">30.0</span><span class="p">),</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">poisson</span><span class="o">=</span><span class="n">PoissonConfig</span><span class="p">(</span><span class="n">apply</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">)</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">micrograph</span> <span class="o">=</span> <span class="n">simulate_micrograph</span><span class="p">(</span><span class="n">exit_wave</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_simulate_image</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">CtfConfig</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">FluenceConfig</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">MicrographSimulationConfig</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">PoissonConfig</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">simulate_micrograph</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">)</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">exit_wave</span> <span class="o">=</span> <span class="o">...</span>  <span class="c1"># complex tensor (..., H, W) from torch_scattering.multislice</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MicrographSimulationConfig</span><span class="p">(</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="n">pixel_size</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">ctf</span><span class="o">=</span><span class="n">CtfConfig</span><span class="p">(</span><span class="n">defocus_um</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">voltage_kv</span><span class="o">=</span><span class="mf">300.0</span><span class="p">),</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">fluence</span><span class="o">=</span><span class="n">FluenceConfig</span><span class="p">(</span><span class="n">dose_e_per_A2</span><span class="o">=</span><span class="mf">30.0</span><span class="p">),</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="n">poisson</span><span class="o">=</span><span class="n">PoissonConfig</span><span class="p">(</span><span class="n">apply</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="p">)</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="n">micrograph</span> <span class="o">=</span> <span class="n">simulate_micrograph</span><span class="p">(</span><span class="n">exit_wave</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
 </span></code></pre></div>
 <p>End-to-end notebooks (PDB → ESP → multislice → micrograph):</p>
 <ul>
@@ -7662,12 +7683,12 @@ weighting / aperture / envelopes):</p>
 <li>End-to-end differentiability (shift + angle pose GD through ESP → multislice → micrograph): <a href="examples/differentiate_pose/"><code>examples/differentiate_pose.ipynb</code></a></li>
 <li>Whole stack, simulation → tomogram (dose-fractionated movie per tilt with beam-induced motion and gold fiducials, then motion correction, alignment and reconstruction, every stage scored against ground truth): <a href="examples/simulate_movies_to_tomogram/"><code>examples/simulate_movies_to_tomogram.ipynb</code></a></li>
 </ul>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># from the monorepo root, or this package directory</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>examples
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># then open a notebook in Jupyter / VS Code</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># from the monorepo root, or this package directory</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>examples
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># then open a notebook in Jupyter / VS Code</span>
 </span></code></pre></div>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-simulate-image
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-simulate-image
 </span></code></pre></div>
 <h2 id="example-gallery">Example gallery<a class="headerlink" href="#example-gallery" title="Permanent link">&para;</a></h2>
 <ul>
@@ -7675,7 +7696,7 @@ weighting / aperture / envelopes):</p>
 <li><a href="examples/simulate_micrograph_from_pdb/">Simulate a micrograph from PDB 6DRV</a></li>
 <li><a href="examples/simulate_micrograph_with_solvent/">Simulate a micrograph with continuum ice</a></li>
 <li><a href="examples/simulate_movies_to_tomogram/">From tilt movies to a tomogram: the whole teamtomo stack end to end</a></li>
-<li><a href="examples/simulate_tilt_series_slab/">Ice-slab tilt series (CPU: Shang–Sigworth @ 256³)</a></li>
+<li><a href="examples/simulate_tilt_series_slab/">Ice-slab tilt series (Shang–Sigworth, a 320 Å slab)</a></li>
 </ul>
 
 
