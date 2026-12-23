@@ -7478,6 +7478,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#image-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Image numbers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#local-alignment-dataframe" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -7681,7 +7692,7 @@ converting to IMOD transformation matrices.</p>
 <tr>
 <td>sec</td>
 <td>int</td>
-<td>Zero-indexed position in the final aligned stack (excludes dark frames)</td>
+<td>Image number, see <a href="#image-numbers">Image numbers</a></td>
 </tr>
 <tr>
 <td>rot</td>
@@ -7730,6 +7741,40 @@ converting to IMOD transformation matrices.</p>
 </tr>
 </tbody>
 </table>
+<h4 id="image-numbers">Image numbers<a class="headerlink" href="#image-numbers" title="Permanent link">&para;</a></h4>
+<p>What <code>sec</code> counts depends on the AreTomo version that wrote the file:</p>
+<table>
+<thead>
+<tr>
+<th>AreTomo version</th>
+<th><code>sec</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AreTomo3 2.0.7 and later</td>
+<td>Image in the raw tilt stack, counted from 1</td>
+</tr>
+<tr>
+<td>AreTomo2, first AreTomo3 releases</td>
+<td>Image in the raw tilt stack, counted from 0</td>
+</tr>
+<tr>
+<td>AreTomo3 1.0.10 to 2.0.6</td>
+<td>Position among the kept (not dark) images, counted from 0</td>
+</tr>
+</tbody>
+</table>
+<p>The <code># DarkFrame</code> lines tell these apart. They list every image AreTomo rejected as dark by its
+number in the raw stack, counted from the same number as <code>sec</code>. If a <code>sec</code> is also the number of
+a dark image, <code>sec</code> counts only the kept images. <code>alnfile.read()</code> does not return these lines;
+get them from the data model:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">alnfile.data_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlnData</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">aln</span> <span class="o">=</span> <span class="n">AlnData</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"path/to/your/file.aln"</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">dark_numbers</span> <span class="o">=</span> <span class="p">[</span><span class="n">dark</span><span class="o">.</span><span class="n">val2</span> <span class="k">for</span> <span class="n">dark</span> <span class="ow">in</span> <span class="n">aln</span><span class="o">.</span><span class="n">DarkFrames</span><span class="p">]</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">n_raw_images</span> <span class="o">=</span> <span class="n">aln</span><span class="o">.</span><span class="n">RawSize</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+</span></code></pre></div>
 <h4 id="local-alignment-dataframe">Local Alignment DataFrame<a class="headerlink" href="#local-alignment-dataframe" title="Permanent link">&para;</a></h4>
 <table>
 <thead>

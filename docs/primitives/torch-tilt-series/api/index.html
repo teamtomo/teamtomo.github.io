@@ -8204,8 +8204,10 @@ also available as class methods, <code>TiltSeries.from_aretomo_output(...)</code
 <p>Tilt angles (<code>tilt</code> column) and per-tilt tilt axis angles (<code>rot</code> column)
 are taken as-is, in degrees. The <code>tx</code>, <code>ty</code> shifts (pixels) are reordered
 to yx and multiplied by <code>pixel_spacing</code> to give <code>sample_translations</code> in
-Angstroms. Only the sections listed in the .aln file are kept;
-<code>image_indices</code> is set from its 1-based <code>sec</code> column, converted to 0-based.</p>
+Angstroms. Only the images listed in the .aln file are kept, not the ones
+AreTomo rejected as dark. <code>image_indices</code> is their 0-based index in the raw
+stack, whichever way the AreTomo version that wrote the file numbered them in
+its <code>SEC</code> column.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -8333,11 +8335,13 @@ replaced by <code>.mrc</code>. The file is not opened here.</p>
         <p>Initialize TiltSeries from an ETOMO directory.</p>
 <p>Reads the IMOD alignment files with <code>etomofiles</code> and drops excluded views.
 The IMOD <code>.xf</code> transforms (which map images back to the aligned frame) are
-inverted to this package's forward model, and the shifts are converted from
-pixels to Angstroms. The global <code>XAXISTILT</code> (sign flipped to match this
-package's <code>Rx</code> convention) is added to the per-view x-tilts; if all views
-then share one value it is stored as a scalar. The raw stack path is
-resolved relative to <code>etomo_dir</code> unless absolute.</p>
+inverted to this package's forward model. They give both the per-view
+<code>tilt_axis_angle</code> and the shifts, which are converted from pixels to
+Angstroms; the nominal tilt axis in the <code>.edf</code> is not used. The global
+<code>XAXISTILT</code> (sign flipped to match this package's <code>Rx</code> convention) is added
+to the per-view x-tilts; if all views then share one value it is stored as a
+scalar. The raw stack path is resolved relative to <code>etomo_dir</code> unless
+absolute.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -8421,6 +8425,30 @@ alignment shifts from pixels to Angstroms and stored on the result.</p>
               <div class="doc-md-description">
                 <p>Tilt series for the non-excluded views, with identity
 <code>sample2levelled</code>/<code>levelled2tomo</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If a non-excluded view has no <code>.xf</code> transform, because the file is missing
+or has too few lines.</p>
               </div>
             </td>
           </tr>
