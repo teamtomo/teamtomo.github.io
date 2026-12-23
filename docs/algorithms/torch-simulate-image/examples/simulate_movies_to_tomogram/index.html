@@ -8336,7 +8336,7 @@ building Shang-Sigworth solvated ESP (the slow step) ...
 
 
 bonded Peng factors for 559,028/559,096 protein atoms (99.99%); 419,975 gold atoms use elemental Au
-ESP (80, 304, 720): mean 3.79 V (bulk ice 3.6 V), max 39.6 V (gold)
+ESP (80, 304, 720): mean 3.80 V (bulk ice 3.6 V), max 39.6 V (gold)
 </code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">to_voxel_zyx</span><span class="p">(</span><span class="n">xyz_a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">pixel_size</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="sd">"""Convert xyz Angstrom positions (origin at volume centre) to zyx voxel indices.</span>
@@ -8587,13 +8587,11 @@ stage walk spans -3.68 .. +2.96 px, anchored at the 0 deg tilt: [0.0, 0.0]
 </span><span id="__span-6-66"><a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </span><span id="__span-6-67"><a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code>motion applied:   rms 0.2220 (probe std 1.0)
-
-
-after correction: rms 0.0121  -&gt; 18.4x reduction
+<div class="language-text highlight"><pre><span></span><code>motion applied:   rms 0.2197 (probe std 1.0)
+after correction: rms 0.0119  -&gt; 18.5x reduction
 round-trip OK
 </code></pre></div>
-<p><img alt="png" src="../simulate_movies_to_tomogram_files/output_10_2.png" /></p>
+<p><img alt="png" src="../simulate_movies_to_tomogram_files/output_10_1.png" /></p>
 <h2 id="1c-simulating-one-movie-per-tilt">1c. Simulating one movie per tilt<a class="headerlink" href="#1c-simulating-one-movie-per-tilt" title="Permanent link">&para;</a></h2>
 <p>Per tilt the expensive part — multislice through the tilted ESP — happens <strong>once</strong>. All six
 frames share that exit wave and differ only in motion, accumulated damage, and noise:</p>
@@ -8829,7 +8827,7 @@ content), so this is a property of the simulated field rather than of the dose.<
 </span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="nb">print</span><span class="p">()</span>
 </span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"  Phase 5 repeats this without gold on a denser field, started from zero."</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code>with 32 gold beads: contrast 0.1351, per-frame SNR 0.382
+<div class="language-text highlight"><pre><span></span><code>with 32 gold beads: contrast 0.1357, per-frame SNR 0.384
 
 Measured on an earlier version of this notebook (a 1024 A cube of ice) with the
 Phase 2 setup (global cross-correlation seed, then a 2x2x6 field), same sparse
@@ -8993,9 +8991,9 @@ Grigorieff Eq. 9 <code>sqrt(sum w^2)</code> normalisation.</p>
 
 
 
-motion RMS error : mean 0.197 px, max 0.258 px
+motion RMS error : mean 0.193 px, max 0.251 px
 do-nothing baseline: 0.604 px  (a zero field scores exactly this)
--&gt; motion correction removes 67% of the motion
+-&gt; motion correction removes 68% of the motion
 </code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">))</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">r0</span><span class="p">,</span> <span class="n">g0</span> <span class="o">=</span> <span class="n">demean_field</span><span class="p">(</span><span class="n">recovered</span><span class="p">[</span><span class="n">t0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">cpu</span><span class="p">()),</span> <span class="n">demean_field</span><span class="p">(</span><span class="n">truth_fields</span><span class="p">[</span><span class="n">t0</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">())</span>
@@ -9040,7 +9038,7 @@ do-nothing baseline: 0.604 px  (a zero field scores exactly this)
 </span></code></pre></div>
 <p><img alt="png" src="../simulate_movies_to_tomogram_files/output_20_0.png" /></p>
 <h3 id="reading-that-honestly">Reading that honestly<a class="headerlink" href="#reading-that-honestly" title="Permanent link">&para;</a></h3>
-<p>Motion correction wins at every tilt and removes two thirds of the motion: 0.197 px RMS against
+<p>Motion correction wins at every tilt and removes two thirds of the motion: 0.193 px RMS against
 0.604 px for doing nothing, on motion of only 1–2 px by design. The part that is <em>rigid within a
 movie</em> is recovered well; the local patch component only partly at this dose. Pushing the fiducial
 count from 8 to 32 improved the local component measurably (0.670 → 0.592 px on a single tilt,
@@ -9093,7 +9091,7 @@ and 9 Å is about as far as we can ask for:</p>
 </tr>
 </tbody>
 </table>
-<p>(Swept on an earlier run of this notebook; the run below fits 5.108 µm.)</p>
+<p>(Swept on an earlier run of this notebook; the run below fits 5.121 µm.)</p>
 <p>This mirrors how PICASSO configures it — a 30 Å low cutoff and a high cutoff pushed to the
 resolution limit, with <code>target_pixel_spacing_angstroms</code> chosen so that cutoff sits inside
 Nyquist.</p>
@@ -9137,10 +9135,10 @@ Nyquist.</p>
 </span><span id="__span-14-38"><a id="__codelineno-14-38" name="__codelineno-14-38" href="#__codelineno-14-38"></a>        <span class="s2">"correcting with the simulated value instead"</span>
 </span><span id="__span-14-39"><a id="__codelineno-14-39" name="__codelineno-14-39" href="#__codelineno-14-39"></a>    <span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code>fitted defocus   : 5.108 um   (simulated 5.0)
-  error          : +0.108 um (2.2%)
-  2D defocus u/v : 5.158 / 4.958 um
-  astigmatism    : 0.1002 um  (we simulated none)
+<div class="language-text highlight"><pre><span></span><code>fitted defocus   : 5.121 um   (simulated 5.0)
+  error          : +0.121 um (2.4%)
+  2D defocus u/v : 5.174 / 4.950 um
+  astigmatism    : 0.1117 um  (we simulated none)
   -&gt; correcting with the fitted value
 </code></pre></div>
 <h2 id="3b-ctf-correction">3b. CTF correction<a class="headerlink" href="#3b-ctf-correction" title="Permanent link">&para;</a></h2>
@@ -9159,22 +9157,22 @@ noise, motion or stage shift) and on the motion-corrected sum the pipeline actua
 <tr>
 <td>raw image</td>
 <td>−0.782</td>
-<td>−0.501</td>
+<td>−0.504</td>
 </tr>
 <tr>
 <td>phase flipped</td>
-<td>+0.850</td>
-<td>+0.543</td>
+<td>+0.846</td>
+<td>+0.546</td>
 </tr>
 <tr>
 <td>× CTF</td>
-<td>+0.735</td>
+<td>+0.732</td>
 <td>+0.484</td>
 </tr>
 <tr>
 <td><strong>Wiener, ε = 0.1</strong></td>
-<td><strong>+0.878</strong></td>
-<td><strong>+0.571</strong></td>
+<td><strong>+0.875</strong></td>
+<td><strong>+0.574</strong></td>
 </tr>
 </tbody>
 </table>
@@ -9305,10 +9303,10 @@ first zero at ~32 A, Nyquist at 8 A
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code>0 deg tilt: correlation with the true projected potential
   correction         noiseless     mc sum
-  raw image             -0.782     -0.501
-  phase flipped         +0.850     +0.543
-  x CTF                 +0.735     +0.484
-  Wiener, eps 0.1       +0.878     +0.571
+  raw image             -0.782     -0.504
+  phase flipped         +0.846     +0.546
+  x CTF                 +0.732     +0.484
+  Wiener, eps 0.1       +0.875     +0.574
 </code></pre></div>
 <h2 id="3c-the-tilt-axis-angle-needs-no-conversion">3c. The tilt-axis angle needs no conversion<a class="headerlink" href="#3c-the-tilt-axis-angle-needs-no-conversion" title="Permanent link">&para;</a></h2>
 <p>Because Phase 1 tilts about <strong>y</strong> and carries the detector rotation as a separate
@@ -9392,7 +9390,7 @@ on the raw sums). That was reported as #146; this notebook is where it was found
   factor common to all tilts cancels exactly in the coherence ratio. Correcting first cannot help,
   and the filter's interaction with the edge taper can hurt.</li>
 <li><strong>Expect a degree or two, not better.</strong> On noiseless images it is within 0.3° (3c). On these
-  noisy sums, per-frame noise and the ~0.5 px alignment residual move the answer by a degree or
+  noisy sums, per-frame noise and the ~0.2 px alignment residual move the answer by a degree or
   two; the cell below reports what this run gets.</li>
 </ul>
 <p>That error is not free, so 3e reconstructs twice — once with the refined angle, once with the
@@ -9467,50 +9465,20 @@ simulated one — and 3f reports both. On real data you would not have the secon
 </span><span id="__span-18-68"><a id="__codelineno-18-68" name="__codelineno-18-68" href="#__codelineno-18-68"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 </span><span id="__span-18-69"><a id="__codelineno-18-69" name="__codelineno-18-69" href="#__codelineno-18-69"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code>tiltxcorr shift RMS error : 0.498 px (y 0.15, x 0.69), injected walk spans -3.68..+2.96 px
-  same call, noiseless    : 0.501 px (y 0.16, x 0.69)
-tilt axis refined        : -5.900 deg (simulated -5.0, error -0.900)
+<div class="language-text highlight"><pre><span></span><code>tiltxcorr shift RMS error : 0.215 px (y 0.04, x 0.30), injected walk spans -3.68..+2.96 px
+  same call, noiseless    : 0.220 px (y 0.06, x 0.31)
+tilt axis refined        : -5.800 deg (simulated -5.0, error -0.800)
 </code></pre></div>
 <p><img alt="png" src="../simulate_movies_to_tomogram_files/output_30_1.png" /></p>
 <h3 id="two-measurements-worth-knowing-about-tiltxcorr">Two measurements worth knowing about <code>tiltxcorr</code><a class="headerlink" href="#two-measurements-worth-knowing-about-tiltxcorr" title="Permanent link">&para;</a></h3>
 <p><strong>It degrades with specimen thickness.</strong> Cosine stretching assumes a flat specimen, so the
-tilt-perpendicular error grows with the z-extent of the material. Same simulation, only the slab
-thickness changed (measured on an earlier version of this notebook):</p>
-<table>
-<thead>
-<tr>
-<th>particle z-span</th>
-<th>error along tilt axis</th>
-<th>error perpendicular</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>70 Å</td>
-<td>0.19 px</td>
-<td>0.46 px</td>
-</tr>
-<tr>
-<td>146 Å</td>
-<td>0.44 px</td>
-<td>2.75 px</td>
-</tr>
-<tr>
-<td>291 Å</td>
-<td>0.52 px</td>
-<td>5.60 px</td>
-</tr>
-</tbody>
-</table>
-<p>That is why particle centres here are confined to a thin slab. It is also why the residual above
-is larger across the tilt axis (x) than along it (y).</p>
+tilt-perpendicular error grows with the z-extent of the material. That is why particle centres
+here are confined to a thin slab, and why the residual above is larger across the tilt axis (x,
+0.3 px) than along it (y, 0.04 px).</p>
 <p><strong>The residual is there without noise.</strong> The same call on noiseless, motion-free images
-carrying the same stage walk gives 0.50 px, the same as on the noisy sums, with the same split
+carrying the same stage walk gives 0.22 px, the same as on the noisy sums, with the same split
 between the axes. More dose would not help. Getting well below it needs a different algorithm —
 fiducial-based least squares or projection matching — and neither exists in the monorepo today.</p>
-<p>An earlier version of this notebook reported ~1.2 px here and called it intrinsic. Most of that
-was the scoring: with the injected motion starting at zero, each motion-corrected sum sat about
-1 px from the position it was scored against (1b).</p>
 <h2 id="3e-reconstruction">3e. Reconstruction<a class="headerlink" href="#3e-reconstruction" title="Permanent link">&para;</a></h2>
 <p><code>TiltSeries</code> carries geometry, not pixel data. It used to require an <code>image_path</code> on disk, so
 this cell wrote a temporary MRC; since #137 <code>reconstruct_tomogram</code> takes pre-loaded <code>images</code>
@@ -9559,7 +9527,7 @@ is the more idiomatic <code>TiltSeries</code> route.</p>
 </span><span id="__span-19-38"><a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a>    <span class="sa">f</span><span class="s2">"         and again from the simulated axis (</span><span class="si">{</span><span class="n">truth_axis</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> deg) for comparison"</span>
 </span><span id="__span-19-39"><a id="__codelineno-19-39" name="__codelineno-19-39" href="#__codelineno-19-39"></a><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code>tomogram (80, 256, 256) from the refined axis (-5.90 deg)
+<div class="language-text highlight"><pre><span></span><code>tomogram (80, 256, 256) from the refined axis (-5.80 deg)
          and again from the simulated axis (-5.0 deg) for comparison
 </code></pre></div>
 <h2 id="3f-scoring-the-tomogram-against-ground-truth">3f. Scoring the tomogram against ground truth<a class="headerlink" href="#3f-scoring-the-tomogram-against-ground-truth" title="Permanent link">&para;</a></h2>
@@ -9674,32 +9642,32 @@ one lobe and reports a spurious ~3 px error. Using <code>|value|</code> cut the 
 </span><span id="__span-20-103"><a id="__codelineno-20-103" name="__codelineno-20-103" href="#__codelineno-20-103"></a><span class="p">)</span>
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code>gold beads localised in 3D (35/107 in the box are inside the field):
-  RMS error   z 0.34   y 0.93   x 0.90  px
-              z 1.4   y 3.7   x 3.6  A
-  same localiser on the ground-truth ESP: z 0.12 y 0.12 x 0.14 px (its own floor)
+  RMS error   z 0.27   y 0.88   x 0.81  px
+              z 1.1   y 3.5   x 3.2  A
+  same localiser on the ground-truth ESP: z 0.12 y 0.13 x 0.14 px (its own floor)
 
 FSC vs ground-truth ESP crosses 0.143 at shell 12/41 -&gt; 27 A
 
 what the tilt-axis error costs:
-  refined axis (-5.90 deg)           beads z 0.34 y 0.93 x 0.90 px | FSC 0.143 -&gt;    27 A
+  refined axis (-5.80 deg)           beads z 0.27 y 0.88 x 0.81 px | FSC 0.143 -&gt;    27 A
 
 
-  simulated axis (-5.0 deg)          beads z 0.33 y 0.71 x 0.30 px | FSC 0.143 -&gt;    18 A
-  a 0.9 deg tilt-axis error costs 1.5x in resolution
+  simulated axis (-5.0 deg)          beads z 0.27 y 0.70 x 0.22 px | FSC 0.143 -&gt;    17 A
+  a 0.8 deg tilt-axis error costs 1.6x in resolution
 
 Crowther limit for 41 views across 256 px: 78 A
 </code></pre></div>
 <h3 id="reading-the-resolution-number">Reading the resolution number<a class="headerlink" href="#reading-the-resolution-number" title="Permanent link">&para;</a></h3>
 <p>The two numbers above are the honest summary of this pipeline: what you get from an
-end-to-end run, and what the same data would give with a perfect tilt axis. The gap is the 0.9°
-tilt-axis error from 3d, which costs about a factor of 1.5 in resolution here.</p>
+end-to-end run, and what the same data would give with a perfect tilt axis. The gap is the 0.8°
+tilt-axis error from 3d, which costs about a factor of 1.6 in resolution here.</p>
 <p>The Crowther limit, <code>d = pi * D / N</code>, is printed as a reference, not a claim -- with
 patch-based reconstruction the relevant <code>D</code> is the patch rather than the whole field, so
 the tomogram is not bound by the global figure, and indeed the simulated-axis
 reconstruction beats it comfortably.</p>
 <p>What genuinely bounds the good one: even on noiseless images the CTF correction tops out
 near 0.88 correlation, because thick ice plus solid gold is not a weak-phase object, and
-<code>tiltxcorr</code> leaves ~0.5 px of residual, all of which is there on noiseless images too (3d).</p>
+<code>tiltxcorr</code> leaves ~0.2 px of residual, all of which is there on noiseless images too (3d).</p>
 <p>One historical note, because it is a trap worth naming. An earlier version of this
 notebook tilted about an in-plane axis 85 degrees from +x instead of about y, and
 reported 73.7 A here. That was not a resolution limit -- it was the 5 degree frame
@@ -9819,7 +9787,7 @@ building Shang-Sigworth solvated ESP (the slow step) ...
 
 
 bonded Peng factors for 2,268,996/2,269,272 protein atoms (99.99%); 871,350 gold atoms use elemental Au
-ESP (80, 576, 1264): mean 3.73 V (bulk ice 3.6 V), max 30.5 V (gold)
+ESP (80, 576, 1264): mean 3.74 V (bulk ice 3.6 V), max 30.5 V (gold)
 </code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">big_fields</span><span class="p">,</span> <span class="n">big_stage</span> <span class="o">=</span> <span class="n">make_motion_model</span><span class="p">(</span><span class="n">big</span><span class="p">)</span>
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">big_movies</span><span class="p">,</span> <span class="n">big_clean</span> <span class="o">=</span> <span class="n">simulate_tilt_series</span><span class="p">(</span><span class="n">big</span><span class="p">,</span> <span class="n">big_volume</span><span class="p">,</span> <span class="n">big_fields</span><span class="p">,</span> <span class="n">big_stage</span><span class="p">)</span>
@@ -9872,7 +9840,7 @@ movies (41, 6, 512, 512)
   tilt 41/41
 
 
-motion RMS error 0.116 px (do-nothing 0.604 px)
+motion RMS error 0.117 px (do-nothing 0.604 px)
 </code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">big_truth_axis</span> <span class="o">=</span> <span class="n">big</span><span class="o">.</span><span class="n">detector_rotation_deg</span>
 </span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">big_shifts</span> <span class="o">=</span> <span class="n">tiltxcorr</span><span class="p">(</span>
@@ -9902,11 +9870,11 @@ motion RMS error 0.116 px (do-nothing 0.604 px)
 </span><span id="__span-24-26"><a id="__codelineno-24-26" name="__codelineno-24-26" href="#__codelineno-24-26"></a>    <span class="s2">"for comparison"</span>
 </span><span id="__span-24-27"><a id="__codelineno-24-27" name="__codelineno-24-27" href="#__codelineno-24-27"></a><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code>tiltxcorr shift RMS error 0.389 px
-tilt axis refined -4.900 (truth -5.0, error +0.100 deg)
+<div class="language-text highlight"><pre><span></span><code>tiltxcorr shift RMS error 0.203 px
+tilt axis refined -4.700 (truth -5.0, error +0.300 deg)
 
 
-tomogram (80, 512, 512) from the refined axis (-4.90 deg)
+tomogram (80, 512, 512) from the refined axis (-4.70 deg)
          and again from the simulated axis (-5.0 deg) for comparison
 </code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">big_g_vox</span> <span class="o">=</span> <span class="n">to_field_voxel_zyx</span><span class="p">(</span><span class="n">big_gold</span><span class="p">,</span> <span class="n">big</span><span class="p">)</span>
@@ -9971,11 +9939,11 @@ tomogram (80, 512, 512) from the refined axis (-4.90 deg)
 <div class="language-text highlight"><pre><span></span><code>what the tilt-axis error costs (Crowther 157 A):
 
 
-  refined axis (-4.90 deg)           beads (78/222) z 0.32 y 0.28 x 0.31 px | FSC 0.143 -&gt;    19 A
+  refined axis (-4.70 deg)           beads (78/222) z 0.29 y 0.37 x 0.52 px | FSC 0.143 -&gt;    22 A
 
 
-  simulated axis (-5.0 deg)          beads (78/222) z 0.32 y 0.28 x 0.28 px | FSC 0.143 -&gt;    19 A
-  a 0.1 deg tilt-axis error costs 1.0x in resolution
+  simulated axis (-5.0 deg)          beads (78/222) z 0.29 y 0.29 x 0.12 px | FSC 0.143 -&gt;    18 A
+  a 0.3 deg tilt-axis error costs 1.2x in resolution
 </code></pre></div>
 <p><img alt="png" src="../simulate_movies_to_tomogram_files/output_42_3.png" /></p>
 <h1 id="phase-5-motion-correction-without-gold">Phase 5 — motion correction without gold<a class="headerlink" href="#phase-5-motion-correction-without-gold" title="Permanent link">&para;</a></h1>
@@ -10064,7 +10032,7 @@ building Shang-Sigworth solvated ESP (the slow step) ...
 
 
 bonded Peng factors for 3,288,400/3,288,800 protein atoms (99.99%); 0 gold atoms use elemental Au
-ESP (80, 304, 720): mean 3.75 V (bulk ice 3.6 V), max 21.5 V
+ESP (80, 304, 720): mean 3.77 V (bulk ice 3.6 V), max 21.5 V
   tilt 1/41 (-60 deg)
 
 
@@ -10084,20 +10052,20 @@ ESP (80, 304, 720): mean 3.75 V (bulk ice 3.6 V), max 21.5 V
 no gold, 30 particles: motion RMS error over 41 tilts (px)
                                          rigid part  full field
   do nothing                                  0.483       0.604
-  Phase 2 setup (global seed -&gt; 2x2x6)        1.924       2.154
-  1x1x6 field, zero start                     0.251       0.444
+  Phase 2 setup (global seed -&gt; 2x2x6)        1.620       1.858
+  1x1x6 field, zero start                     0.243       0.439
 
-for reference, Phase 2 with gold on the 5-particle field: full field 0.197
+for reference, Phase 2 with gold on the 5-particle field: full field 0.193
 </code></pre></div>
 <p>With no gold, one trajectory per movie started from zero cuts the rigid motion error from 0.48 px
-(doing nothing) to 0.25 px. The Phase 2 setup, on the same movies, ends up worse than doing nothing
-(1.92 px). The extra particles keep its seed off the distant noise peaks that wrecked the
+(doing nothing) to 0.24 px. The Phase 2 setup, on the same movies, ends up worse than doing nothing
+(1.62 px). The extra particles keep its seed off the distant noise peaks that wrecked the
 5-particle field (22 px in the table in Phase 2), but the seed is still wrong and the optimiser does
 not recover from it. While building this notebook, a 1×1×6 field started from that same seed did as
 badly as the 2×2×6 one, so the seed fails, not the grid.</p>
 <p>On the full field the 1×1×6 field improves less (0.60 → 0.44 px). Most of what is left is the
 outward motion of the four patches, which one trajectory per movie cannot follow; Phase 2 with gold
-reached 0.197 px there with a 2×2 field.</p>
+reached 0.193 px there with a 2×2 field.</p>
 <p>The motion here is small (0.48 px RMS on the rigid part). Larger drift from a zero start was not
 tested.</p>
 <h1 id="what-this-exercised-and-what-it-measured">What this exercised, and what it measured<a class="headerlink" href="#what-this-exercised-and-what-it-measured" title="Permanent link">&para;</a></h1>
@@ -10129,7 +10097,7 @@ tested.</p>
 <tr>
 <td>Motion correction</td>
 <td><code>torch-motion-correction</code></td>
-<td>0.197 px RMS vs 0.60 px for doing nothing; without gold, 0.25 vs 0.48 px on the rigid part (Phase 5)</td>
+<td>0.193 px RMS vs 0.60 px for doing nothing; without gold, 0.24 vs 0.48 px on the rigid part (Phase 5)</td>
 </tr>
 <tr>
 <td>Dose weighting</td>
@@ -10139,35 +10107,35 @@ tested.</p>
 <tr>
 <td>CTF estimation</td>
 <td><code>torch-ctf-estimation</code></td>
-<td>defocus to within ~0.1 µm of truth (0.108 µm in this run), once the fit band reaches the resolution limit</td>
+<td>defocus to within ~0.1 µm of truth (0.121 µm in this run), once the fit band reaches the resolution limit</td>
 </tr>
 <tr>
 <td>Coarse alignment</td>
 <td><code>torch-tiltxcorr</code></td>
-<td>0.50 px on a ±3.7 px stage walk (0.50 px on noiseless images); 0.39 px on the 512 px field</td>
+<td>0.22 px on a ±3.7 px stage walk (0.22 px on noiseless images); 0.20 px on the 512 px field</td>
 </tr>
 <tr>
 <td>Tilt-axis angle</td>
 <td><code>torch-refine-tilt-axis-angle</code></td>
-<td>0.9° from a start 5° off (0.1° on the 512 px field); those errors cost 1.5× and nothing in resolution</td>
+<td>0.8° from a start 5° off (0.3° on the 512 px field); those errors cost 1.6× and 1.2× in resolution</td>
 </tr>
 <tr>
 <td>Reconstruction</td>
 <td><code>torch-reconstruct-tomogram</code></td>
-<td>beads to ~1 px in-plane with the refined axis, 0.3–0.7 px with the simulated one (0.3 px in z); FSC 27 Å with the refined axis, 18 Å with the simulated one</td>
+<td>beads to ~1 px in-plane with the refined axis, 0.2–0.7 px with the simulated one (0.3 px in z); FSC 27 Å with the refined axis, 17 Å with the simulated one</td>
 </tr>
 </tbody>
 </table>
-<p>The 512 px field reconstructs both ways too, and both reach 19 Å: its axis came out within 0.1°.
-The wider field gives the coherence score more common-line signal; how much of that is luck of
-one noise draw this single run cannot say.</p>
+<p>The 512 px field reconstructs both ways too: 22 Å end to end, 18 Å with the simulated axis. Its
+axis came out 0.3° off, closer than on the 256 px field; the wider field gives the coherence score
+more common-line signal, though one run cannot say how much of the difference is the noise draw.</p>
 <h3 id="things-that-were-not-obvious-before-measuring">Things that were not obvious before measuring<a class="headerlink" href="#things-that-were-not-obvious-before-measuring" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Gold was needed here, but not for the reason it first looked like.</strong> Without beads this
    small, sparse field (per-frame SNR 0.037) gives the global cross-correlation seed so little signal
    that it lands on noise peaks, and the optimiser cannot escape that start. On a denser field with no
-   gold (Phase 5), a 1×1×6 field started from zero cuts the rigid motion error from 0.48 to 0.25 px,
-   while the seeded Phase 2 setup ends up worse than doing nothing (1.92 px). Real frames are large
+   gold (Phase 5), a 1×1×6 field started from zero cuts the rigid motion error from 0.48 to 0.24 px,
+   while the seeded Phase 2 setup ends up worse than doing nothing (1.62 px). Real frames are large
    and dense, which is why real tilt movies need no gold for motion correction.</li>
 <li><strong>Reproducible <em>and</em> independent noise takes care.</strong> On CUDA, PyTorch advances its Poisson
    stream too little per call, so consecutive draws from one shared generator correlate at
@@ -10175,7 +10143,7 @@ one noise draw this single run cannot say.</p>
    <code>PoissonConfig(seed=...)</code> plus a <code>draw_index</code>, or from torch's global seed (1c).</li>
 <li><strong>Adam's default <code>lr=0.01</code> cannot fit a deformation field.</strong> The field is in Ångstroms, so the
    default moves it 0.01 Å per step against ~10 Å of motion.</li>
-<li><strong><code>tiltxcorr</code> degrades with specimen thickness</strong>, and all of its ~0.5 px residual here is
+<li><strong><code>tiltxcorr</code> degrades with specimen thickness</strong>, and all of its ~0.2 px residual here is
    there on noiseless images too, so more dose would not remove it.</li>
 <li><strong>Bonded scattering factors need hydrogens in their keys.</strong> The packaged Peng tables key each
    atom by its full bonding environment, hydrogens included (<code>C(HHCC)</code>). With
@@ -10186,10 +10154,9 @@ one noise draw this single run cannot say.</p>
    weak-phase object.</li>
 <li><strong>Score against a position the pipeline can return.</strong> Motion correction compares frames with
    each other, so it returns each sum at its frames' mean position and cannot see anything constant
-   through a movie. With the injected motion starting at zero instead of centred on mid-exposure,
-   an earlier version of this notebook reported <code>tiltxcorr</code> at 1.2 px and motion correction
-   removing a quarter of the motion; scored against the mean position, they are 0.50 px and about
-   two thirds (1b).</li>
+   through a movie. Injected motion that started at zero instead of being centred on mid-exposure
+   would leave every sum about 1 px from its scored position, and <code>tiltxcorr</code>, the motion scores
+   and the bead positions would all count that as error (1b).</li>
 </ol>
 <h3 id="reported-upstream-and-since-fixed">Reported upstream, and since fixed<a class="headerlink" href="#reported-upstream-and-since-fixed" title="Permanent link">&para;</a></h3>
 <ol>
@@ -10209,7 +10176,7 @@ all.</p>
 <h3 id="not-covered">Not covered<a class="headerlink" href="#not-covered" title="Permanent link">&para;</a></h3>
 <p>Fiducial-based least-squares alignment and projection matching, neither of which exists in the
 monorepo. With gold beads in the field, fiducial-based alignment is the natural next step for both the
-~0.5 px <code>tiltxcorr</code> residual and the up-to-1° tilt-axis error here.</p>
+~0.2 px <code>tiltxcorr</code> residual and the up-to-1° tilt-axis error here.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"done"</span><span class="p">)</span>
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code>done
