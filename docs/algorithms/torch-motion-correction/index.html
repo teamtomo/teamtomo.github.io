@@ -7636,6 +7636,11 @@
   <code>estimate_motion_cross_correlation_patches</code>, also for shifts within a pixel
   of zero (which were not refined). <code>XCRefinementConfig.sub_pixel_refinement</code>
   is removed: passing it raises a <code>TypeError</code>.</li>
+<li><code>estimate_global_motion</code> refines the shifts measured against <code>reference_frame</code>
+  (by default the middle frame), which are noisy at low dose, by matching each
+  frame against the aligned sum of the other frames. It stops once the shifts
+  settle, or after <code>max_iterations=20</code>; <code>max_iterations=0</code> matches against
+  <code>reference_frame</code> alone, as before.</li>
 <li>With <code>optimizer_type="lbfgs"</code>, <code>estimate_local_motion</code> runs L-BFGS as one
   optimizer call that stops on its own tolerances (it previously stalled with
   one loss evaluation per step):</li>

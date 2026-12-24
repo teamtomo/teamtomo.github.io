@@ -8641,12 +8641,19 @@
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-dataclass&quot;&gt;&lt;code&gt;dataclass&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt; (&lt;code&gt;torch_motion_correction.types.FourierFilterConfig&lt;/code&gt;)" href="./#torch_motion_correction.types.FourierFilterConfig">FourierFilterConfig</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">downsample_factor</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">working_pixel_spacing</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;DeformationField&lt;/span&gt; (&lt;code&gt;torch_motion_correction.deformation_field.DeformationField&lt;/code&gt;)" href="./#torch_motion_correction.deformation_field.DeformationField">DeformationField</a></span>
+  &lt;/span&gt; (&lt;code&gt;torch_motion_correction.types.FourierFilterConfig&lt;/code&gt;)" href="./#torch_motion_correction.types.FourierFilterConfig">FourierFilterConfig</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">downsample_factor</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">working_pixel_spacing</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">max_iterations</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;DeformationField&lt;/span&gt; (&lt;code&gt;torch_motion_correction.deformation_field.DeformationField&lt;/code&gt;)" href="./#torch_motion_correction.deformation_field.DeformationField">DeformationField</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
 
         <p>Estimate motion using cross-correlation for the whole image.</p>
+<p>Every frame is first matched against <code>reference_frame</code>. The shifts are then
+refined by matching each frame against the sum of all the other frames, aligned
+with the shifts found so far, so that only its own noise counts at low dose. This
+is repeated until no shift changes by more than 0.01 working pixels.</p>
+<p>The frames' cropped rffts are kept on <code>device</code>, so that iterating does not read
+and transform the frames again. Together they are about the size of the movie in
+float32 at <code>working_pixel_spacing</code>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -8702,9 +8709,9 @@ device than <code>device</code> (e.g. CPU); frames are transferred lazily.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Frame index to cross-correlate the other frames against. If None, uses the
-middle frame. The returned shifts are zero-mean in y and in x, like those of
-the other estimators, so this frame's shift is not zero in general.</p>
+                <p>Frame index to cross-correlate the other frames against first. If None, uses
+the middle frame. The returned shifts are zero-mean in y and in x, like those
+of the other estimators, so this frame's shift is not zero in general.</p>
               </div>
             </td>
             <td>
@@ -8802,6 +8809,24 @@ finer than <code>pixel_spacing</code>.</p>
             </td>
             <td>
                   <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_iterations</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Maximum number of refinements against the sum of the other frames. Default is
+20; most movies need 2 to 5. With 0, the frames are matched against
+<code>reference_frame</code> only.</p>
+              </div>
+            </td>
+            <td>
+                  <code>20</code>
             </td>
           </tr>
       </tbody>
