@@ -7812,6 +7812,11 @@ blocks, which you can then read in parts:</p>
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>install<span class="w"> </span>starfile
 </span></code></pre></div>
+<p>On Linux and Apple Silicon macOS, <code>starfile.read</code> splits loop blocks into
+columns with a multithreaded <a href="https://www.modular.com/mojo">Mojo</a> tokeniser,
+which compiles once, on first use. A 1M-row particle file reads in about 0.2 s.
+<code>threads=</code> sets how many threads it uses; by default, every CPU available.
+Elsewhere pandas parses the blocks, and a warning says why.</p>
 <h2 id="example-gallery">Example gallery<a class="headerlink" href="#example-gallery" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="examples/merging/">merging data across tables</a></li>
