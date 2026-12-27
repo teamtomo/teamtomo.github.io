@@ -7570,6 +7570,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changed-in-080" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed in 0.8.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changed-in-070" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -7770,10 +7781,22 @@ See the main repository README for development setup instructions.</p>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">defocus_grid_resolution</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">frequency_fit_range_angstroms</span><span class="o">=</span><span class="p">(</span><span class="mf">30.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">),</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">defocus_range_microns</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">),</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">patch_sidelength</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">patch_sidelength_angstroms</span><span class="o">=</span><span class="mf">790.0</span><span class="p">,</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="p">)</span>
 </span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">mean_ps</span><span class="p">,</span> <span class="n">result1d</span><span class="p">,</span> <span class="n">result2d</span> <span class="o">=</span> <span class="n">estimate_ctf</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">optical</span><span class="p">,</span> <span class="n">fitting</span><span class="p">)</span>
 </span></code></pre></div>
+<p>Images are downsampled for fitting so that Nyquist sits at the high-resolution
+limit of the fit range (2.5 Å per pixel in the example above), and never upsampled.
+You get a warning if the image itself does not reach that limit. Patches are given
+in Å, so they cover the same area whatever the fit range, and
+<code>result1d.pixel_spacing_angstroms</code> is the pixel spacing of <code>mean_ps</code>. A finer
+limit means more pixels per patch: a fit to 3 Å takes about three times as long as
+one to 6 Å.</p>
+<p>At high defocus the Thon rings get close together. Two samples per ring at the fit
+limit <code>d</code> need a patch of about <code>4 λ Δf / d</code> Å, with <code>λ</code> the electron wavelength
+(0.0197 Å at 300 kV) and <code>Δf</code> the defocus. The default 768 Å patch holds up to
+about 4.9 µm of defocus for a fit to 5 Å and 2.9 µm for a fit to 3 Å; at 8 µm and
+5 Å use about 1300 Å.</p>
 <p>To also estimate sample thickness, use <code>estimate_ctf_and_thickness</code> with a
 <code>ThicknessParams</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_ctf_estimation</span><span class="w"> </span><span class="kn">import</span> <span class="n">estimate_ctf_and_thickness</span>
@@ -7783,6 +7806,24 @@ See the main repository README for development setup instructions.</p>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">result</span> <span class="o">=</span> <span class="n">estimate_ctf_and_thickness</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">optical</span><span class="p">,</span> <span class="n">fitting</span><span class="p">,</span> <span class="n">thickness</span><span class="p">)</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">result</span><span class="o">.</span><span class="n">result2d</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">thickness1d</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">thickness_joint</span>
 </span></code></pre></div>
+<h2 id="changed-in-080">Changed in 0.8.0<a class="headerlink" href="#changed-in-080" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>OpticalParams.target_pixel_spacing_angstroms</code> is removed. Images are
+  downsampled so that Nyquist sits at the high-resolution limit of the fit range
+  (the defocus or thickness range, whichever is finer), and never upsampled. Fits
+  to 5 Å used to stop at 6 Å.</li>
+<li><code>CTFFittingParams.patch_sidelength</code> (pixels) is now <code>patch_sidelength_angstroms</code>
+  (default 768 Å, the old 256 px at 3 Å), and <code>laser_axis_mask_width</code> (cycles per
+  pixel) is now <code>laser_axis_mask_width_inverse_angstroms</code> (default 1/30 Å⁻¹, the old
+  0.1 at 3 Å). The 2D background blur has a fixed width in 1/Å as well.</li>
+<li><code>prepare_image_for_ctf</code> requires <code>target_pixel_spacing_angstroms</code>;
+  <code>fitting_pixel_spacing</code> gives the spacing <code>estimate_ctf</code> uses.</li>
+<li>Unknown or removed fields of <code>OpticalParams</code>, <code>CTFFittingParams</code>, <code>LaserParams</code>
+  and <code>ThicknessParams</code> raise a <code>ValidationError</code> instead of being ignored.</li>
+<li><code>Defocus1DResults.pixel_spacing_angstroms</code> records the pixel spacing of the
+  fitted spectrum.</li>
+<li>The tilt-corrected thickness spectrum leaves out reads past Nyquist.</li>
+</ul>
 <h2 id="changed-in-070">Changed in 0.7.0<a class="headerlink" href="#changed-in-070" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requires <code>torch-ctf&gt;=0.7.0</code> and <code>torch-grid-utils&gt;=0.7.0</code>.</li>

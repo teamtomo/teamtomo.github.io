@@ -8559,7 +8559,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Pixel spacing, voltage, Cs, amplitude contrast, optional rescale target.</p>
+                <p>Pixel spacing of the image, voltage, Cs and amplitude contrast.</p>
               </div>
             </td>
             <td>
@@ -8635,7 +8635,9 @@ fit with the LPP CTF model; if None, use standard CTF with no masking.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Mean power spectrum of the patches.</p>
+                <p>Mean power spectrum of the patches, at the fitting pixel spacing
+<code>result1d.pixel_spacing_angstroms</code> (Nyquist at the high-resolution limit
+of the fit range, or the image's own Nyquist if that is coarser).</p>
               </div>
             </td>
           </tr>
@@ -8728,7 +8730,7 @@ refine of thickness and defocus follows:</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Pixel spacing, voltage, Cs, amplitude contrast, optional rescale target.</p>
+                <p>Pixel spacing of the image, voltage, Cs and amplitude contrast.</p>
               </div>
             </td>
             <td>
@@ -8930,8 +8932,8 @@ and None for <code>"none"</code>.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Pixel spacing in Å used for fitting, after Fourier rescaling to
-<code>target_pixel_spacing_angstroms</code>.</p>
+                <p>Pixel spacing in Å used for fitting, after Fourier rescaling to put
+Nyquist at the high-resolution limit of the fit range.</p>
               </div>
             </td>
           </tr>
@@ -8991,6 +8993,8 @@ and None for <code>"none"</code>.</p>
 
 
         <p>Optical parameters: pixel spacing, voltage, Cs, amplitude contrast.</p>
+<p>There is no fitting pixel size to set: images are downsampled so that Nyquist
+sits at the high-resolution limit of the fit range, and never upsampled.</p>
 
 
 <p><span class="doc-section-title">Attributes:</span></p>
@@ -9044,18 +9048,6 @@ and None for <code>"none"</code>.</p>
             <td>
               <div class="doc-md-description">
                 <p>Amplitude contrast as a fraction (0-1). Default 0.07.</p>
-              </div>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td><code><span title="torch_ctf_estimation.models.input_models.OpticalParams.target_pixel_spacing_angstroms">target_pixel_spacing_angstroms</span></code></td>
-            <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Internal fitting pixel spacing in Å. Images are Fourier-rescaled to
-<code>max(target, source)</code> and are never upsampled. Default 3.0.</p>
               </div>
             </td>
           </tr>
@@ -9175,15 +9167,16 @@ unset. Equal values, e.g. (45.0, 45.0), use a known fixed phase
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="torch_ctf_estimation.models.input_models.CTFFittingParams.patch_sidelength">patch_sidelength</span></code></td>
+            <td><code><span title="torch_ctf_estimation.models.input_models.CTFFittingParams.patch_sidelength_angstroms">patch_sidelength_angstroms</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Side length in pixels (after rescaling) of the square patches, which
-are extracted with 50% overlap. Values &lt; 0 select
-whole-image mode (requires <code>nh == nw == 1</code>). Default 256.</p>
+                <p>Side length in Å of the square patches, which are extracted with 50%
+overlap. They cover this area whatever pixel size the fit range sets.
+Values &lt; 0 select whole-image mode (requires <code>nh == nw == 1</code>).
+Default 768.0 (the old 256 px at 3 Å).</p>
               </div>
             </td>
           </tr>
@@ -9397,13 +9390,14 @@ Default 0.0.</p>
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="torch_ctf_estimation.models.input_models.CTFFittingParams.laser_axis_mask_width">laser_axis_mask_width</span></code></td>
+            <td><code><span title="torch_ctf_estimation.models.input_models.CTFFittingParams.laser_axis_mask_width_inverse_angstroms">laser_axis_mask_width_inverse_angstroms</span></code></td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Width of each masked strip in fftfreq units. Default 0.1.</p>
+                <p>Width of each masked strip in 1/Å, so it covers the same strip at any
+fitting pixel size. Default 1/30 (the old 0.1 cycles per pixel at 3 Å).</p>
               </div>
             </td>
           </tr>
@@ -9649,7 +9643,11 @@ astigmatism does not smear Thon rings in the 1D profile. Default False.</p>
             <td>
               <div class="doc-md-description">
                 <p>Fit band <code>(low, high)</code> in Å for thickness (1D grid, joint 1D, joint 2D).
-If None, <code>CTFFittingParams.frequency_fit_range_angstroms</code> is used.</p>
+If None, <code>CTFFittingParams.frequency_fit_range_angstroms</code> is used. The
+defocus and thickness fits share one fitting pixel size, so a finer
+limit here than the defocus one also fits defocus at a finer pixel, and
+<code>estimate_ctf_and_thickness</code> can then return a slightly different
+defocus from <code>estimate_ctf</code>.</p>
               </div>
             </td>
           </tr>
@@ -9999,6 +9997,19 @@ band at the final parameters (the 1D objective). Not comparable to the
               <div class="doc-md-description">
                 <p>Spatial frequency (1/Å) of each 1D sample, shape <code>(n // 2 + 1,)</code> for an
 <code>n</code>-pixel power spectrum.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="torch_ctf_estimation.models.results_models.Defocus1DResults.pixel_spacing_angstroms">pixel_spacing_angstroms</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a> or None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pixel spacing in Å of the power spectrum that was fitted. In
+<code>estimate_ctf</code> this is the spacing of the returned <code>mean_ps</code>, which
+follows the fit range. None in results saved before it was recorded.</p>
               </div>
             </td>
           </tr>
@@ -10944,7 +10955,7 @@ per time frame at the final parameters (heuristic fit reliability).</p>
 
 
 <a href="#torch_ctf_estimation.utils.prepare_image.prepare_image_for_ctf" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">prepare_image_for_ctf</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n">pixel_spacing_angstroms</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">,</span> <span class="n">target_pixel_spacing_angstroms</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">prepare_image_for_ctf</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n">pixel_spacing_angstroms</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">,</span> <span class="n">target_pixel_spacing_angstroms</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -11004,12 +11015,12 @@ per time frame at the final parameters (heuristic fit reliability).</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Requested fitting spacing. The image is never upsampled:
-<code>max(target, source)</code> is requested. Default 3.0.</p>
+                <p>Requested fitting spacing, e.g. from <code>fitting_pixel_spacing</code>. The
+image is never upsampled: <code>max(target, source)</code> is requested.</p>
               </div>
             </td>
             <td>
-                  <code>3.0</code>
+                <em>required</em>
             </td>
           </tr>
           <tr class="doc-section-item">
