@@ -7906,7 +7906,10 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>dataframe containing info from mdoc file</p>
+                <p>dataframe with one row per ZValue section of the mdoc file. The values of
+the FrameSet or MontSection it belongs to are repeated on each of its rows,
+in columns prefixed with 'FrameSet_' or 'MontSection_'. A FrameSet or
+MontSection without ZValue sections gets a row of its own.</p>
               </div>
             </td>
           </tr>
@@ -7932,7 +7935,8 @@
     <div class="doc doc-contents first">
 
         <p>Write a pandas dataframe to an mdoc file.</p>
-<p>Note this only works for tilt series mdoc files, not montages or frame sets.</p>
+<p>FrameSet and MontSection sections are written from the columns <code>read</code> puts them
+in, once for each run of consecutive rows that share one.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>

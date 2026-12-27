@@ -7753,18 +7753,30 @@ dataframe.</p>
 </span></code></pre></div>
 <p>For writing valid mdoc files, please see 
 <a href="writing/">writing mdoc files</a>.</p>
+<h2 id="montages-and-frame-sets">Montages and frame sets<a class="headerlink" href="#montages-and-frame-sets" title="Permanent link">&para;</a></h2>
+<p>There is one row per image (<code>ZValue</code> section). In montage and frame set files,
+images belong to a <code>MontSection</code> or <code>FrameSet</code> section with data of its own.
+Those values are repeated on the row of every image they apply to, in columns
+prefixed with the type of section:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">df</span> <span class="o">=</span> <span class="n">mdocfile</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'my_frame_set.mdoc'</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">df</span><span class="p">[</span><span class="s2">"TiltAngle"</span><span class="p">]</span>           <span class="c1"># of each image</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">df</span><span class="p">[</span><span class="s2">"FrameSet"</span><span class="p">]</span>            <span class="c1"># number of the frame set</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">df</span><span class="p">[</span><span class="s2">"FrameSet_TiltAngle"</span><span class="p">]</span>  <span class="c1"># of the frame set</span>
+</span></code></pre></div>
+<p>A <code>FrameSet</code> without images, as in the mdoc file SerialEM saves next to a single
+movie, gets a row of its own with only prefixed columns.</p>
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
 <p>pip:</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>mdocfile
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>mdocfile
 </span></code></pre></div>
 <h1 id="parsing-from-text">Parsing from text<a class="headerlink" href="#parsing-from-text" title="Permanent link">&para;</a></h1>
 <p><code>Mdoc.from_string().to_dataframe()</code> will return the contents of string mdoc data as a pandas dataframe. 
 This is useful for mdoc data that is not stored in a file (e.g. from a database or a web request). </p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mdocfile.data_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mdoc</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">mdoc_data</span> <span class="o">=</span> <span class="o">...</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">mdoc</span> <span class="o">=</span> <span class="n">Mdoc</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">mdoc_data</span><span class="p">)</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mdocfile.data_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mdoc</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">mdoc_data</span> <span class="o">=</span> <span class="o">...</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">mdoc</span> <span class="o">=</span> <span class="n">Mdoc</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">mdoc_data</span><span class="p">)</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span>
 </span></code></pre></div>
 
 

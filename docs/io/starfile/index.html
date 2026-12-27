@@ -7793,10 +7793,24 @@ Data is exposed as simple python dictionaries or
 <p>Save the (modified) data to file</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">starfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s1">'modified_particles.star'</span><span class="p">)</span>
 </span></code></pre></div>
+<h2 id="reading-part-of-a-large-file">Reading part of a large file<a class="headerlink" href="#reading-part-of-a-large-file" title="Permanent link">&para;</a></h2>
+<p><code>starfile.scan()</code> finds the data blocks in a file without parsing the rows of loop
+blocks, which you can then read in parts:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">star</span> <span class="o">=</span> <span class="n">starfile</span><span class="o">.</span><span class="n">scan</span><span class="p">(</span><span class="s1">'run_data.star'</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">list</span><span class="p">(</span><span class="n">star</span><span class="p">)</span>                     <span class="c1"># names of the data blocks</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">star</span><span class="p">[</span><span class="s1">'optics'</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span>         <span class="c1"># names of the columns</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">len</span><span class="p">(</span><span class="n">star</span><span class="p">[</span><span class="s1">'particles'</span><span class="p">])</span>         <span class="c1"># number of rows</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">page</span> <span class="o">=</span> <span class="n">star</span><span class="p">[</span><span class="s1">'particles'</span><span class="p">]</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="mi">20_000</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>  <span class="c1"># rows 20000 to 20099</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">for</span> <span class="n">df</span> <span class="ow">in</span> <span class="n">star</span><span class="p">[</span><span class="s1">'particles'</span><span class="p">]</span><span class="o">.</span><span class="n">iter_chunks</span><span class="p">(</span><span class="mi">10_000</span><span class="p">):</span>  <span class="c1"># the whole block, in parts</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="o">...</span>
+</span></code></pre></div>
+<p>Blocks that aren't loops are dictionaries, as from <code>starfile.read()</code>.</p>
 <p>For more advanced usage please check out the examples.</p>
 <hr />
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span>starfile
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>install<span class="w"> </span>starfile
 </span></code></pre></div>
 <h2 id="example-gallery">Example gallery<a class="headerlink" href="#example-gallery" title="Permanent link">&para;</a></h2>
 <ul>
