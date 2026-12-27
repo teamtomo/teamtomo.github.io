@@ -7681,6 +7681,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changed-in-090" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed in 0.9.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changed-in-080" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -7883,6 +7894,9 @@
 <p><code>TiltSeries</code> holds alignment geometry (in Angstroms) plus <code>image_path</code>/<code>image_indices</code>/<code>pixel_spacing</code> metadata. The functions above take a <code>TiltSeries</code> and load the matching raw images internally via <code>torch_tilt_series.load_tilt_series_images()</code>. Pass <code>images=</code> to supply already-loaded pixel data instead and skip the disk read; preprocessing (below) still applies to it, so several image stacks reconstructed through one <code>TiltSeries</code> are preprocessed identically. That is how even/odd half-tomograms are reconstructed through a single shared alignment without round-tripping the split stacks through disk. <code>output_pixel_spacing</code> lets both local (<code>reconstruct_subvolume</code>) and global (<code>reconstruct_tomogram</code>) reconstruction target an arbitrary output voxel size. Reconstruction happens at the input pixel spacing and is Fourier-rescaled to the requested output size. Reconstruction is performed in Fourier space using central slice insertion. Positions are in <code>zyx</code> coordinates, in Angstroms, relative to the tomogram center.</p>
 <p>By default (<code>preprocess=True</code>) the images are preprocessed with <code>torch_tilt_series.preprocess_tilt_series_images()</code> before reconstruction: plane subtraction, removal of the mean (no high- or low-pass), and central-crop normalization. These defaults are recommended: they remove background gradients while keeping signal at all frequencies up to Nyquist, and any filter avoids artifacts at the image borders by filtering a mirror-padded copy. Every setting is configurable for maximal flexibility in processing workflows: pass <code>**preprocessing_kwargs</code> to override any default (<code>low=</code>, <code>high=</code>, <code>falloff=</code>, <code>bandpass_padding=</code>, <code>subtract_background=</code>, <code>normalize=</code>; see <code>preprocess_tilt_series_images()</code>'s docstring), or <code>preprocess=False</code> to reconstruct from images you have preprocessed yourself.</p>
 <p>After preprocessing (and also with <code>preprocess=False</code>), the border of each image is faded to the image mean over <code>edge_taper=16</code> output voxels with a cosine, as Warp does. Without it, each tilt's field-of-view edge is backprojected along that tilt's direction and draws lines through the tomogram. The width is in output voxels, so it covers the same part of the tomogram at any <code>output_pixel_spacing</code>; <code>edge_taper=0</code> turns it off.</p>
+<p>Each tilt is multiplied by the cosine of its tilt angle (<code>cos_tilt_weighting=True</code>), which down-weights the noisier high tilts, and each frequency is divided by the number of tilts that sample it, but by no less than <code>weight_floor=2.0</code>, which keeps sparsely sampled high frequencies from being amplified into noise. <code>cos_tilt_weighting=False, weight_floor=1.0</code> weights all tilts equally and only stops frequencies sampled by less than one tilt from being amplified; use it for networks trained on such reconstructions, such as MissAlignment's.</p>
+<p><img alt="Old and new default weighting on two EMPIAR-10499 tilt series: slices, easymode sample segmentation and radial power spectra" src="docs/assets/weighting_before_after.jpg" /></p>
+<p><em>EMPIAR-10499 with <code>cos_tilt_weighting=False, weight_floor=1.0</code> ("old defaults") and with the defaults ("new defaults"). The noise no longer hides the sample from easymode's segmentation network (orange).</em></p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-reconstruct-tomogram
 </span></code></pre></div>
@@ -7891,6 +7905,13 @@
 </span></code></pre></div>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
 <p>See the <a href="#example-gallery"><code>examples/</code></a> folder for scripts showing how to load a tilt series, reconstruct subvolumes and tomograms, and save the result.</p>
+<h2 id="changed-in-090">Changed in 0.9.0<a class="headerlink" href="#changed-in-090" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Breaking:</strong> <code>reconstruct_subvolume</code> and <code>reconstruct_tomogram</code> weight each
+  tilt by cos(tilt angle) and divide by insertion weights of at least 2 instead
+  of 1, so the values and power spectrum of every reconstruction change. Pass
+  <code>cos_tilt_weighting=False, weight_floor=1.0</code> for the previous result.</li>
+</ul>
 <h2 id="changed-in-080">Changed in 0.8.0<a class="headerlink" href="#changed-in-080" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Requires <code>torch-fourier-slice&gt;=0.8.0</code>.</li>

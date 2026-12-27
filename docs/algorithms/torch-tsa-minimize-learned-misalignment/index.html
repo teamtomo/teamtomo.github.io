@@ -7909,9 +7909,8 @@ for (<code>PRETRAINED_SCHEDULE</code>). Step <em>k</em> uses network <code>iter&
 <p>The input to the networks matches upstream:</p>
 <ul>
 <li><strong>Subvolumes:</strong> 2x oversampled, without CTF, reconstructed with
-  <code>gridding_correction=False</code> (Fourier weights are clamped at 1, as
-  teamtomo's reconstruction always does). On a 41-tilt test
-  series, per-patch scores agreed with MissAlignment's within 0.015 on all
+  <code>gridding_correction=False</code>, <code>cos_tilt_weighting=False</code> and
+  <code>weight_floor=1.0</code>. On a 41-tilt test series, per-patch scores agreed with MissAlignment's within 0.015 on all
   eight networks.</li>
 <li><strong>Image preprocessing:</strong> Fourier downsampling, then per image: plane
   subtraction, 128 px mirror padding with a raised-cosine edge, a hard
