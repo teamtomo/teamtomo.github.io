@@ -121,6 +121,12 @@
         <loc>https://teamtomo.org/docs/algorithms/torch-tsa-fit-to-tracks/api/</loc>
       </url>
       <url>
+        <loc>https://teamtomo.org/docs/algorithms/torch-tsa-minimize-learned-misalignment/</loc>
+      </url>
+      <url>
+        <loc>https://teamtomo.org/docs/algorithms/torch-tsa-minimize-learned-misalignment/api/</loc>
+      </url>
+      <url>
         <loc>https://teamtomo.org/docs/algorithms/torch-tsa-projection-matching/</loc>
       </url>
       <url>
