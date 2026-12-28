@@ -7995,6 +7995,12 @@ maps.</p>
 (<code>return_as="torch" | "numpy" | "dataframe"</code>). The <code>Gaussian2D</code> and <code>Gaussian3D</code>
 modules used for fitting are exported too, for building synthetic test data as
 above.</p>
+<p><code>find_peaks_3d</code> keeps peaks apart within a cube by default. With
+<code>exclusion="sphere"</code>, <code>min_distance</code> is the straight-line distance between peaks
+(such as the diameter of a particle) and the peaks come highest first:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">peak_coords</span><span class="p">,</span> <span class="n">peak_heights</span> <span class="o">=</span> <span class="n">find_peaks_3d</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">min_distance</span><span class="o">=</span><span class="mf">12.5</span><span class="p">,</span> <span class="n">exclusion</span><span class="o">=</span><span class="s2">"sphere"</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">best</span> <span class="o">=</span> <span class="n">peak_coords</span><span class="p">[:</span><span class="mi">500</span><span class="p">]</span>
+</span></code></pre></div>
 <h2 id="changed-in-070">Changed in 0.7.0<a class="headerlink" href="#changed-in-070" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>refine_peaks_2d()</code> and <code>refine_peaks_3d()</code> return the fitted widths in the
