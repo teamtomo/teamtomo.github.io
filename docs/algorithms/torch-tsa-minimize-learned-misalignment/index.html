@@ -7781,6 +7781,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#speed-and-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Speed and memory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#known-limitation-steep-tilts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -8045,6 +8056,18 @@ for (<code>PRETRAINED_SCHEDULE</code>). Step <em>k</em> uses network <code>iter&
   exact. Upstream keeps the full image and corrects the scale per axis.</li>
 <li><strong>Recentring:</strong> solved exactly in the series' projection geometry.</li>
 <li><strong>Scope:</strong> spline and volume-warp modes are not ported.</li>
+</ul>
+<h2 id="speed-and-memory">Speed and memory<a class="headerlink" href="#speed-and-memory" title="Permanent link">&para;</a></h2>
+<p>The defaults follow upstream. These options of <code>minimize_learned_misalignment</code>
+trade a little of that for speed, except <code>chunk_size</code>, which changes neither the
+loss nor the gradient:</p>
+<ul>
+<li><code>sample_mask</code>, <code>min_sample_fraction</code>: skip patches with too little sample in
+  them, given a map of where the sample is (e.g. a segmentation).</li>
+<li><code>precision_kept</code>: before each optimisation, keep only the patches holding this
+  fraction of the total precision.</li>
+<li><code>lbfgs_options</code>, <code>anchoring_tilts_per_round</code>: fewer loss evaluations.</li>
+<li><code>chunk_size</code>: patches per forward and backward pass.</li>
 </ul>
 <h2 id="known-limitation-steep-tilts">Known limitation: steep tilts<a class="headerlink" href="#known-limitation-steep-tilts" title="Permanent link">&para;</a></h2>
 <p>The steepest tilts are only weakly constrained by the score, so where they end
