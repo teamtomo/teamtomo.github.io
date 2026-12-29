@@ -7770,6 +7770,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#installation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -8010,6 +8021,12 @@
 <p>Each tilt is multiplied by the cosine of its tilt angle (<code>cos_tilt_weighting=True</code>), which down-weights the noisier high tilts, and each frequency is divided by the number of tilts that sample it, but by no less than <code>weight_floor=2.0</code>, which keeps sparsely sampled high frequencies from being amplified into noise. <code>cos_tilt_weighting=False, weight_floor=1.0</code> weights all tilts equally and only stops frequencies sampled by less than one tilt from being amplified; use it for networks trained on such reconstructions, such as MissAlignment's.</p>
 <p><img alt="Old and new default weighting on two EMPIAR-10499 tilt series: slices, easymode sample segmentation and radial power spectra" src="docs/assets/weighting_before_after.jpg" /></p>
 <p><em>EMPIAR-10499 with <code>cos_tilt_weighting=False, weight_floor=1.0</code> ("old defaults") and with the defaults ("new defaults"). The noise no longer hides the sample from easymode's segmentation network (orange).</em></p>
+<h2 id="memory">Memory<a class="headerlink" href="#memory" title="Permanent link">&para;</a></h2>
+<p><code>reconstruct_subvolume</code> and <code>reconstruct_tomogram</code> reconstruct patches in chunks
+whose working memory fits <code>max_memory_gb</code> (default 2). The result does not depend
+on it; the images and the output come on top. <code>benchmarks/bench.py</code> times both
+functions, and their peak memory, against the same pipeline written plainly
+(<code>tests/_spec.py</code>), which the tests also check them against.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-reconstruct-tomogram
 </span></code></pre></div>
@@ -8024,6 +8041,13 @@
   tilt by cos(tilt angle) and divide by insertion weights of at least 2 instead
   of 1, so the values and power spectrum of every reconstruction change. Pass
   <code>cos_tilt_weighting=False, weight_floor=1.0</code> for the previous result.</li>
+<li><strong>Breaking:</strong> <code>reconstruct_tomogram</code>'s <code>batch_size</code> is replaced by <code>max_memory_gb</code>, also on
+  <code>reconstruct_subvolume</code>, which no longer reconstructs every subvolume at once.
+  <code>output_pixel_spacing</code> is now <code>reconstruct_tomogram</code>'s fourth positional
+  argument.</li>
+<li>Faster (about 1.5x on the CPU and 1.8x on Apple GPUs) with the
+  same results to float32 rounding, and differentiable with respect to <code>images</code>
+  with torch-fourier-slice's Mojo backend.</li>
 </ul>
 <h2 id="changed-in-080">Changed in 0.8.0<a class="headerlink" href="#changed-in-080" title="Permanent link">&para;</a></h2>
 <ul>
