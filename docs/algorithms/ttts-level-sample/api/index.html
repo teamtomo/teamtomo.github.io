@@ -8525,8 +8525,13 @@ slab that best separates voxels with high local contrast from voxels with
 low local contrast: the one with the largest between-class variance of the
 log contrast, measured relative to the mean of each <code>(y, x)</code> column so that
 lateral differences (thin areas, holes, vitreous ice next to a cell) do not
-matter. Slopes are searched around those of <code>slab</code>; the two surfaces are
-searched over the whole depth.</p>
+matter.</p>
+<p>The search stays near <code>slab</code>, because other parts of a tomogram, such as its
+top and bottom, can have more contrast than the sample. Slopes are searched
+around those of <code>slab</code>, and each surface up to the thickness of <code>slab</code> to
+either side of where it starts. If no slab in that range has more contrast
+than its surroundings, <code>slab</code> is returned. Both that and a surface that ends
+up at the limit of its range give a warning.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
