@@ -381,6 +381,8 @@
       
         
       
+        
+      
     
     
     
@@ -2632,6 +2634,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#torch_fourier_slice.project.prepare_volume_for_slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;prepare_volume_for_slicing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#torch_fourier_slice.project.project_2d_to_1d" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3858,6 +3871,8 @@
       
         
           
+        
+      
         
       
         
@@ -6393,6 +6408,110 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../algorithms/ttts-template-matching/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ttts-template-matching
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_22" id="__nav_4_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  ttts-template-matching
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/ttts-template-matching/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -8570,6 +8689,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;mojo_kernels_available
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#torch_fourier_slice.project.prepare_volume_for_slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;prepare_volume_for_slicing
       </span>
     </span>
   </a>
@@ -12394,6 +12524,119 @@ device.</p>
             <td>
               <div class="doc-md-description">
                 <p>Whether the kernels for <code>device</code> can be used.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="torch_fourier_slice.project.prepare_volume_for_slicing" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">prepare_volume_for_slicing</span>
+
+
+<a href="#torch_fourier_slice.project.prepare_volume_for_slicing" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">prepare_volume_for_slicing</span><span class="p">(</span><span class="n">volume</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">pad_factor</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">interpolation</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s1">'linear'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Transform a real volume once, to extract central slices from it many times.</p>
+<p><code>project_3d_to_2d</code> prepares its volume at every call. Matching or refining
+against a fixed volume is faster with this once and
+<code>extract_central_slices_rfft_3d</code> for every set of poses.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>volume</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Real cubic volumes <code>(..., d, d, d)</code>, each centred on voxel <code>d // 2</code>.
+They are padded with zeros, so subtract a non-zero background first.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pad_factor</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Real-space padding applied before the transform; <code>2.0</code> (default)
+doubles the box. Must be <code>&gt;= 1.0</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>2.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>interpolation</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"linear"</code> or <code>"cubic"</code>: how the slices will be interpolated, which
+the gridding correction must match.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;linear&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>volume_rfft</code></td>            <td>
+                  <code><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Unnormalised rfft <code>(..., p, p, p // 2 + 1)</code> of the padded volumes,
+with the centre voxel at the origin.</p>
               </div>
             </td>
           </tr>

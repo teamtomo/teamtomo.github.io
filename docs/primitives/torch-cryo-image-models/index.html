@@ -381,6 +381,8 @@
       
         
       
+        
+      
     
     
     
@@ -3545,6 +3547,8 @@
       
         
       
+        
+      
     
     
     
@@ -6038,6 +6042,110 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../algorithms/ttts-template-matching/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ttts-template-matching
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_22" id="__nav_4_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  ttts-template-matching
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ttts-template-matching/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -8405,6 +8513,9 @@ package loads and preprocesses the raw tilt images it describes:</p>
   (<code>calculate_defocus_at_points</code>) and 2D CTFs for the subtilts of 3D points
   (<code>calculate_ctf_at_points</code>, via <a href="https://github.com/teamtomo/teamtomo/tree/main/packages/primitives/torch-ctf"><code>torch-ctf</code></a>)</p>
 </li>
+<li><code>extract_particle_images()</code>: particles cut out of every tilt image, with the
+  transfer function of each: the CTF at the particle's own height, dose and
+  whitening. <code>whiten_tilt_images()</code> whitens the images for it</li>
 </ul>
 <p>All 3D/2D positions are in <code>zyx</code>/<code>yx</code> coordinates, in Angstroms, relative to the
 tomogram/detector center. Translations are stored in Angstroms as <code>(y, x)</code>.</p>
