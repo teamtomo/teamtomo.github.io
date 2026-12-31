@@ -151,6 +151,12 @@
         <loc>https://teamtomo.org/docs/algorithms/ttts-pick-from-segmentation/api/</loc>
       </url>
       <url>
+        <loc>https://teamtomo.org/docs/algorithms/ttts-refine-particle-poses/</loc>
+      </url>
+      <url>
+        <loc>https://teamtomo.org/docs/algorithms/ttts-refine-particle-poses/api/</loc>
+      </url>
+      <url>
         <loc>https://teamtomo.org/docs/algorithms/ttts-template-matching/</loc>
       </url>
       <url>
