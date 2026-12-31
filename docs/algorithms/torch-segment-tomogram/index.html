@@ -7770,6 +7770,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#membrane-complexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Membrane complexes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -8026,15 +8037,63 @@ network is made for you, by a hand-curated table.</p>
 <td>easymode sv2-2.5d</td>
 <td>50</td>
 </tr>
+<tr>
+<td>flagellar_motor, type_iv_pilus_machine, type_iv_secretion_system</td>
+<td>centre-2.5d (see <a href="#membrane-complexes">Membrane complexes</a>)</td>
+<td>10</td>
+</tr>
 </tbody>
 </table>
 <p><code>list_features()</code> describes each feature and gives its network, citation and
 documentation link.</p>
+<h2 id="membrane-complexes">Membrane complexes<a class="headerlink" href="#membrane-complexes" title="Permanent link">&para;</a></h2>
+<p><code>flagellar_motor</code>, <code>type_iv_pilus_machine</code> and <code>type_iv_secretion_system</code> are
+not easymode networks and do not give a mask of the complex: the probability
+peaks at the centre of each complex, so its peaks are candidate positions. The
+networks were trained on tomograms of bacteria, protein dark, and have not been
+tested outside about 10-20 Å/px.</p>
+<p>The peaks can be far below the default threshold of 0.5, so use
+<code>predict_probabilities</code> and take the highest peaks, not <code>predict_mask</code>. Many of
+them are false, also in tomograms without the complex, so check or classify
+them afterwards.</p>
+<p>Measured on test tomograms of bacteria, as the number of expert-marked
+sites that have one of the 50 highest peaks of their tomogram within 20 nm:</p>
+<table>
+<thead>
+<tr>
+<th>feature</th>
+<th>sites found</th>
+<th>tomograms</th>
+<th>tta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>type_iv_secretion_system</td>
+<td>33 of 40</td>
+<td>14</td>
+<td>2</td>
+</tr>
+<tr>
+<td>type_iv_pilus_machine</td>
+<td>158 of 171</td>
+<td>54</td>
+<td>2</td>
+</tr>
+<tr>
+<td>flagellar_motor</td>
+<td>121 of 144</td>
+<td>97</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Of these test tomograms, 25 also have a copy in the training data.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Networks.</strong> There are three architectures: a 3D slab U-Net (sv2-3d), a 2.5D
-  U-Net with 16 slices in and one out (sv2-2.5d), and a 3D residual U-Net with
-  GroupNorm (sv3-3d). They are written in PyTorch from the layer configuration
+<li><strong>Networks.</strong> There are three easymode architectures: a 3D slab U-Net
+  (sv2-3d), a 2.5D U-Net with 16 slices in and one out (sv2-2.5d), and a 3D
+  residual U-Net with GroupNorm (sv3-3d). They are written in PyTorch from the layer configuration
   stored in the weight files. The weights are read with <code>h5py</code>; nothing is
   unpickled and TensorFlow is not needed.</li>
 <li><strong>Inference.</strong> The sv2 networks run the way <code>ais segment</code> runs them: XY-only
@@ -8042,6 +8101,11 @@ documentation link.</p>
   way <code>easymode segment</code> runs them: 3D resampling, tiles of (160, 256, 256) (or (96, 192, 192) on Apple GPUs), up
   to 16-fold TTA. Normalisation, resampling, padding and tiling follow easymode,
   so outputs match easymode's.</li>
+<li><strong>Membrane complexes.</strong> A smaller 2.5D U-Net of the same family (centre-2.5d)
+  runs on 5 nm Z slabs every 3 nm, contrast-stretched and resampled to
+  10 Å/px, in tiles of 640 px, with the same up to 8-fold TTA. Its weights are a
+  torch state dict, loaded with <code>weights_only=True</code>, from their own repository.
+  <code>tile_size</code> and <code>tile_overlap</code> do not apply.</li>
 <li><strong>Weights.</strong> Downloaded on first use with <a href="https://www.fatiando.org/pooch">pooch</a>
   from <a href="https://huggingface.co/mgflast/easymode-v2"><code>mgflast/easymode-v2</code></a> at a
   pinned revision, and checked against their sha256. Files are cached in
@@ -8085,6 +8149,13 @@ reimplements the networks and their inference schemes in PyTorch.</p>
   cryo-electron tomography datasets.</em> eLife.
   <a href="https://doi.org/10.7554/eLife.98552">10.7554/eLife.98552</a></li>
 </ul>
+<p>The membrane-complex networks (flagellar motor, type IV pilus machine, type IV
+secretion system) and their training are the work of Owens, Hart, Morse &amp; Jensen
+(manuscript in preparation). The weights are their own; only the U-Net
+architecture is easymode's, so please cite easymode as well. <code>list_features()</code>
+gives both citations. Their weights, training data and licence (BSD-3-Clause) are
+described at
+<a href="https://huggingface.co/braxtonowens/membrane-complex-finders">braxtonowens/membrane-complex-finders</a>.</p>
 <p>The code in this package is BSD-3-Clause licensed.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-segment-tomogram
