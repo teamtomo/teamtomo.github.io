@@ -9379,12 +9379,11 @@ upstream) keeps every patch.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Fewer loss evaluations in the <code>"global"</code> and movement-grid steps: a
-longer first LBFGS step, a stop once the loss stalls, LBFGS curvature
-kept between grid steps, and 15 evaluations per grid step (unless
-<code>lbfgs_options</code> sets <code>max_eval</code>). Anchoring steps are unchanged,
-because shortening them led to a different final alignment. <code>False</code>
-(the default) optimises as upstream does.</p>
+                <p>Fewer loss evaluations: a longer first LBFGS step and a stop once the
+loss stalls, in every optimisation; LBFGS curvature kept between grid
+steps; and 15 evaluations per grid step (unless <code>lbfgs_options</code> sets
+<code>max_eval</code>). Each anchoring round starts LBFGS afresh, as upstream.
+<code>False</code> (the default) optimises as upstream does.</p>
               </div>
             </td>
             <td>
