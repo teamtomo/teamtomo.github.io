@@ -8047,6 +8047,11 @@ network is made for you, by a hand-curated table.</p>
 <td>30</td>
 </tr>
 <tr>
+<td>sample (= 1 − void)</td>
+<td>easymode sv2-2.5d</td>
+<td>30</td>
+</tr>
+<tr>
 <td>mitochondrion, nucleus, cytoplasm</td>
 <td>easymode sv2-2.5d</td>
 <td>50</td>
@@ -8060,6 +8065,17 @@ network is made for you, by a hand-curated table.</p>
 </table>
 <p><code>list_features()</code> describes each feature and gives its network, citation and
 documentation link.</p>
+<p><code>sample</code> asks "where is the sample (lamella or cell)?": it is one minus the
+<code>void</code> network's probability, with the network run exactly as for <code>void</code>. It
+works on reconstructions at or near their native pixel spacing. On 43
+tomograms from the CZI cryoET data portal at 10–20 Å/px, it marked the
+visible lamella in 10000, 10301, 10302, 10456, 10522 and two of three 10476
+runs. It marked almost nothing on 10473, 10474, 10512, 10534 and on whole
+cells. On three 13.48 Å/px lamellae from dataset 10001 it also marks
+ripple-filled empty volume above and below the lamella, so a threshold on the
+mask alone is not enough there. At 40–86 Å/px it marked little or nothing in most
+runs, but that was measured without resampling z, which now makes <code>void</code> work
+at 40 Å/px in the two tomograms tested (see <a href="#binned-tomograms">Binned tomograms</a>).</p>
 <h2 id="membrane-complexes">Membrane complexes<a class="headerlink" href="#membrane-complexes" title="Permanent link">&para;</a></h2>
 <p><code>flagellar_motor</code>, <code>type_iv_pilus_machine</code> and <code>type_iv_secretion_system</code> are
 not easymode networks and do not give a mask of the complex: the probability
