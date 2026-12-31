@@ -1281,6 +1281,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#torch_cryo_image_models.exposure.Exposure.to" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#torch_cryo_image_models.exposure.Exposure.frame_positions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1822,6 +1833,17 @@
   
     <nav class="md-nav" aria-label="MovementGrid">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#torch_cryo_image_models.movement_grid.MovementGrid.to" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to
+      </span>
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#torch_cryo_image_models.movement_grid.MovementGrid.__call__" class="md-nav__link">
@@ -9386,6 +9408,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#torch_cryo_image_models.exposure.Exposure.to" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#torch_cryo_image_models.exposure.Exposure.frame_positions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -9929,6 +9962,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#torch_cryo_image_models.movement_grid.MovementGrid.to" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#torch_cryo_image_models.movement_grid.MovementGrid.__call__" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10275,7 +10319,8 @@ aligned, the same as all zeros).</p>
                 <p>Optional local motion on top of <code>frame_shifts</code>, as
 <code>TiltSeries.local_shifts_2d</code>: called in <code>frame_positions</code> with the
 aligned positions <code>(n_points, t, 2)</code> (<code>(y, x)</code>, Angstroms) and
-returns an additive correction of the same shape. Default None.</p>
+returns an additive correction of the same shape. Moved by <code>to</code> if it
+has a <code>to</code> method itself. Default None.</p>
               </div>
             </td>
           </tr>
@@ -10307,6 +10352,14 @@ returns an additive correction of the same shape. Default None.</p>
               <td>
                 <div class="doc-md-description">
                   <p>Check the frames' shape and the metadata's ranges.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-method&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;to&lt;/span&gt; (&lt;code&gt;torch_cryo_image_models.exposure.Exposure.to&lt;/code&gt;)" href="./#torch_cryo_image_models.exposure.Exposure.to">to</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>A new Exposure with every tensor on the device.</p>
                 </div>
               </td>
             </tr>
@@ -10375,6 +10428,93 @@ returns an additive correction of the same shape. Default None.</p>
     <div class="doc doc-contents ">
 
         <p>Check the frames' shape and the metadata's ranges.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="torch_cryo_image_models.exposure.Exposure.to" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">to</span>
+
+
+<a href="#torch_cryo_image_models.exposure.Exposure.to" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">to</span><span class="p">(</span><span class="n">device</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;torch_cryo_image_models.exposure.Exposure&lt;/span&gt;
+
+
+  &lt;span class=&quot;doc doc-labels&quot;&gt;
+      &lt;small class=&quot;doc doc-label doc-label-dataclass&quot;&gt;&lt;code&gt;dataclass&lt;/code&gt;&lt;/small&gt;
+  &lt;/span&gt;" href="./#torch_cryo_image_models.exposure.Exposure">Exposure</a></span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A new Exposure with every tensor on the device.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>device</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a> | <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Device to move <code>frames</code>, a per-frame <code>dose_per_frame</code>, <code>ctf</code>,
+<code>frame_shifts</code> and <code>local_shifts_2d</code> to. A <code>local_shifts_2d</code> without
+a <code>to</code> method is kept as it is.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;torch_cryo_image_models.exposure.Exposure&lt;/span&gt;
+
+
+  &lt;span class=&quot;doc doc-labels&quot;&gt;
+      &lt;small class=&quot;doc doc-label doc-label-dataclass&quot;&gt;&lt;code&gt;dataclass&lt;/code&gt;&lt;/small&gt;
+  &lt;/span&gt;" href="./#torch_cryo_image_models.exposure.Exposure">Exposure</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A copy of this exposure on <code>device</code>; this one is unchanged, except
+that a <code>torch.nn.Module</code> as <code>local_shifts_2d</code> moves in place.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>
@@ -11633,13 +11773,13 @@ relative to the tomogram centre) project to Warp image coordinates
 loader, the XML file and the package versions.</p>
 <p>Warp's per-tilt local deformation grids (<code>GridMovementX/Y</code>, cubic
 B-splines through the node values) are applied by default: each tilt
-becomes a <code>CubicBSplineGrid2d</code> passing through its nodes, evaluated at the
-projected position and subtracted, as Warp does. The position is
-normalised by <code>ImageDimensionsAngstrom</code>, or, when the XML has none, by the
-image size in pixels from the header of <code>image_path</code> times
-<code>pixel_spacing</code>. Points whose projected position (before the shift) lies
-inside the image match Warp. Outside it the position is clamped to the
-image edge, whereas Warp extrapolates the spline's edge cell, and the
+becomes one lattice of a <code>MovementGrid</code>, evaluated at the projected position
+and subtracted, as Warp does. The position is normalised by
+<code>ImageDimensionsAngstrom</code>, or, when the XML has none, by the image size in
+pixels from the header of <code>image_path</code> times <code>pixel_spacing</code>. Points
+whose projected position (before the shift) lies inside the image
+match Warp. Outside it the position is clamped to the image edge, whereas
+Warp extrapolates the spline's edge cell, and the
 difference grows with the distance from the edge: on a 31-tilt series
 with 4x4 grids, up to 14 Angstroms within 100 Angstroms of the edge and
 about 70 Angstroms at 800 Angstroms. Set <code>apply_local_shifts=False</code>
@@ -11895,7 +12035,7 @@ tracked files).</p>
 
 
 <a href="#torch_cryo_image_models.tilt_series.TiltSeries" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">TiltSeries</span><span class="p">(</span><span class="n">tilt_angles</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n">tilt_axis_angle</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n">sample_translations</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n">x_tilts</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scales</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">stage2tomo</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">local_shifts</span><span class="p">:</span> <span class="n"><span title="torch_cryo_image_models.tilt_series.LocalShiftFn">LocalShiftFn</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">local_shifts_2d</span><span class="p">:</span> <span class="n"><span title="torch_cryo_image_models.tilt_series.LocalShiftFn">LocalShiftFn</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">image_path</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;pathlib.Path&lt;/code&gt;" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">image_indices</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;numpy.ndarray&lt;/code&gt;" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray">ndarray</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">pixel_spacing</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">provenance</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;typing.Any&lt;/code&gt;" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ctf</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;CTF&lt;/span&gt;
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">TiltSeries</span><span class="p">(</span><span class="n">tilt_angles</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n">tilt_axis_angle</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n">sample_translations</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span><span class="p">,</span> <span class="n">x_tilts</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">scales</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">stage2tomo</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">local_shifts</span><span class="p">:</span> <span class="n"><span title="torch_cryo_image_models.exposure.LocalShiftFn">LocalShiftFn</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">local_shifts_2d</span><span class="p">:</span> <span class="n"><span title="torch_cryo_image_models.exposure.LocalShiftFn">LocalShiftFn</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">image_path</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;pathlib.Path&lt;/code&gt;" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">image_indices</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;numpy.ndarray&lt;/code&gt;" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray">ndarray</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">pixel_spacing</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#float">float</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">provenance</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;typing.Any&lt;/code&gt;" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ctf</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;CTF&lt;/span&gt;
 
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
@@ -12104,7 +12244,7 @@ and a translation. Defaults to identity.</p>
                 <code>local_shifts</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Callable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable">Callable</a>[[<a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a>], <a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a>] | None</code>
+                  <code><span title="Callable">Callable</span>[[<a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a>], <a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a>] | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -12122,14 +12262,14 @@ return an additive correction of the same shape, in Angstroms.</p>
                 <code>local_shifts_2d</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Callable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable">Callable</a>[[<a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a>], <a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a>] | None</code>
+                  <code><span title="Callable">Callable</span>[[<a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a>], <a class="autorefs autorefs-external" title="&lt;code&gt;torch.Tensor&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor">Tensor</a>] | None</code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>Optional per-tilt 2D correction. Called in <code>project_points</code> with the
-projected points <code>(n_points, n_tilts, 2)</code> (yx), or
-<code>(n_points, n_tilts, 4)</code> (zyxw) when <code>output_zyxw=True</code>, in
-Angstroms, and must return an additive correction of the same shape.</p>
+projected points <code>(n_points, n_tilts, 2)</code> (yx) in Angstroms, and must
+return an additive correction of the same shape. With
+<code>output_zyxw=True</code> it is applied to the y and x columns only.</p>
               </div>
             </td>
             <td>
@@ -12256,8 +12396,8 @@ translation in <code>stage2tomo</code> changes it; see <code>ctf_from_exposures<
             <td>
               <div class="doc-md-description">
                 <p>The exposure of each tilt, in the order of <code>tilt_angles</code>, usually
-without frames. Shared, not copied, by <code>copy</code>, and left where they are
-by <code>to</code>. Default None.</p>
+without frames. Shared, not copied, by <code>copy</code>; <code>to</code> replaces them with
+moved copies. Default None.</p>
               </div>
             </td>
             <td>
@@ -12323,7 +12463,7 @@ by <code>to</code>. Default None.</p>
               <td><code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-method&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;to&lt;/span&gt; (&lt;code&gt;torch_cryo_image_models.tilt_series.TiltSeries.to&lt;/code&gt;)" href="./#torch_cryo_image_models.tilt_series.TiltSeries.to">to</a></code></td>
               <td>
                 <div class="doc-md-description">
-                  <p>Move the geometry tensors of the tilt series to <code>device</code>, in place.</p>
+                  <p>Move the tilt series to <code>device</code>, in place.</p>
                 </div>
               </td>
             </tr>
@@ -12864,11 +13004,16 @@ local_shifts and local_shifts_2d models are shared, not copied.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Move the geometry tensors of the tilt series to <code>device</code>, in place.</p>
+        <p>Move the tilt series to <code>device</code>, in place.</p>
 <p>Moves <code>tilt_angles</code>, <code>tilt_axis_angle</code>, <code>sample_translations</code>,
-<code>x_tilts</code>, <code>scales</code>, <code>stage2tomo</code> and <code>ctf</code>, and updates <code>self.device</code>.
-<code>image_indices</code> stays on the CPU, and the <code>local_shifts</code>/
-<code>local_shifts_2d</code> callables and the <code>exposures</code> are left untouched.</p>
+<code>x_tilts</code>, <code>scales</code>, <code>stage2tomo</code>, <code>ctf</code>, <code>local_shifts</code>,
+<code>local_shifts_2d</code> and the <code>exposures</code> (with their frames, if loaded),
+and updates <code>self.device</code>. <code>image_indices</code> stays on the CPU.</p>
+<p><code>local_shifts</code> and <code>local_shifts_2d</code> are replaced by the result of their
+<code>to(device)</code>; a callable without a <code>to</code> method, such as a plain function,
+is kept as it is. A <code>MovementGrid</code> returns a moved copy, so a series
+sharing it (see <code>copy</code>) is unaffected, but a <code>torch.nn.Module</code> moves in
+place, for every series that shares it.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -13197,7 +13342,7 @@ on <code>self.device</code>.</p>
   tilt-independent, applied once, before projection (e.g. for local
   specimen deformation/warping)</li>
 <li>if <code>self.local_shifts_2d</code> is set, it is called with the projected
-  points (n_points, n_tilts, 2 or 4), in Angstroms, after
+  yx points (n_points, n_tilts, 2), in Angstroms, after
   projection: per-tilt, applied once per tilt (e.g. for per-tilt
   image alignment refinement)</li>
 <li>output_zyxw, if True, skips dropping the z row: returns
@@ -14097,6 +14242,14 @@ lattice spans.</p>
       </thead>
       <tbody>
             <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-method&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;to&lt;/span&gt; (&lt;code&gt;torch_cryo_image_models.movement_grid.MovementGrid.to&lt;/code&gt;)" href="./#torch_cryo_image_models.movement_grid.MovementGrid.to">to</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>A new MovementGrid on the device; this one is unchanged.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
               <td><code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-method&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;__call__&lt;/span&gt; (&lt;code&gt;torch_cryo_image_models.movement_grid.MovementGrid.__call__&lt;/code&gt;)" href="./#torch_cryo_image_models.movement_grid.MovementGrid.__call__">__call__</a></code></td>
               <td>
                 <div class="doc-md-description">
@@ -14122,6 +14275,80 @@ lattice spans.</p>
 
 
 
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="torch_cryo_image_models.movement_grid.MovementGrid.to" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">to</span>
+
+
+<a href="#torch_cryo_image_models.movement_grid.MovementGrid.to" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">to</span><span class="p">(</span><span class="n">device</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;torch_cryo_image_models.movement_grid.MovementGrid&lt;/span&gt;" href="./#torch_cryo_image_models.movement_grid.MovementGrid">MovementGrid</a></span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A new MovementGrid on the device; this one is unchanged.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>device</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" title="&lt;code&gt;torch.device&lt;/code&gt;" href="https://docs.pytorch.org/docs/stable/tensor_attributes.html#torch.device">device</a> | <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Device to move the nodes, and <code>base</code> if it has a <code>to</code> method, to.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;torch_cryo_image_models.movement_grid.MovementGrid&lt;/span&gt;" href="./#torch_cryo_image_models.movement_grid.MovementGrid">MovementGrid</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A grid with the same movement, on <code>device</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-function">
 
