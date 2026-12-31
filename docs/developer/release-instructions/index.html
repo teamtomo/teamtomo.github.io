@@ -8140,7 +8140,7 @@
 <h2 id="how-releases-work">How releases work<a class="headerlink" href="#how-releases-work" title="Permanent link">&para;</a></h2>
 <p>A release is driven by one tag. Pushing <code>teamtomo@vX.Y.Z</code> starts the <code>Deploy</code> workflow, which:</p>
 <ol>
-<li>Resolves the tag, checks it is on <code>main</code>, and waits for all three CI legs to pass.</li>
+<li>Resolves the tag, checks it is on <code>main</code>, and checks that every CI leg passed.</li>
 <li>Builds and tests <strong>every</strong> publishable package, verifying each artifact's version and metadata.</li>
 <li>Stops at a gate. If any package failed, <strong>nothing is published</strong>.</li>
 <li>Publishes every component package to PyPI, then the <code>teamtomo</code> meta-package.</li>
@@ -8158,7 +8158,7 @@
 <ul>
 <li>Current working tree is clean,</li>
 <li><code>HEAD</code> matches <code>upstream/main</code> (with remote <code>upstream</code> referencing teamtomo/teamtomo),</li>
-<li>All three CI legs are green,</li>
+<li>Every CI leg is green,</li>
 <li>No tags for the desired version already exist,</li>
 <li>No package declares a direct URL dependency, and</li>
 <li>Every package exists on PyPI with the target version still free
@@ -8206,48 +8206,52 @@ At <a href="https://pypi.org/manage/account/publishing/">https://pypi.org/manage
 </tr>
 <tr>
 <td>Environment</td>
-<td><em>(leave blank)</em></td>
+<td><code>pypi-&lt;package&gt;</code>, e.g. <code>pypi-torch-so3</code></td>
 </tr>
 </tbody>
 </table>
 <p>The preflight lists every package that still needs this.</p>
-<p><strong>Only one new package can be pending at a time.</strong>
-PyPI allows a single pending publisher per owner, repository, workflow and environment
-(<a href="https://github.com/pypi/warehouse/issues/16920">pypi/warehouse#16920</a>), and every
-TeamTomo package shares all four.
-PyPI refuses a second registration until the first one has been used by an upload, which
-turns it into a normal publisher and frees the slot.
-With several new packages, bootstrap them during the release candidate:</p>
+<p>Copy the project name from the package's <code>pyproject.toml</code>.
+A pending publisher with a misspelled name is still used by the next upload, creates an
+empty project under the wrong name, and fails the upload with the same 400.
+Delete that project to undo it.</p>
+<p><strong>An account can have at most three pending publishers.</strong>
+Each one becomes a normal publisher on its first upload, which frees its place.
+With more than three new packages, either share them between maintainers, or:</p>
 <ol>
-<li>Register a pending publisher for one new package.
-   Copy the project name from its <code>pyproject.toml</code>: a pending publisher with a misspelled
-   name is still used by the next upload, creates an empty project under the wrong name,
-   and fails the upload with the same 400. Delete that project to undo it.</li>
-<li>Cut the release candidate with <code>--new-packages-registered</code> (see below).
-   That package publishes. The other new packages fail with the 400 above, so the
-   <code>teamtomo</code> meta-package and the Record job are skipped.</li>
-<li>For each remaining new package, register its pending publisher, then rerun its failed
-   <code>Publish &lt;package&gt;</code> job (<code>gh run rerun --job &lt;job-id&gt;</code>).
-   GitHub reruns the dependent jobs too, so once the last package publishes, the
-   meta-package and Record run.</li>
+<li>Register the first three, and cut the release candidate with
+   <code>--new-packages-registered</code> (see below).
+   Those publish. The other new packages fail with the 400 above, so the <code>teamtomo</code>
+   meta-package and the Record job are skipped.</li>
+<li>Register the next three, then choose "Re-run failed jobs" on the Deploy run.
+   Once the last package publishes, the meta-package and Record run.</li>
 </ol>
+<p>Whoever registers a pending publisher becomes the project's only owner on PyPI.
+Add the other maintainers after the first upload.</p>
+<p>The environment is what lets several packages be pending at once: PyPI allows one pending
+publisher per owner, repository, workflow and environment
+(<a href="https://github.com/pypi/warehouse/issues/16920">pypi/warehouse#16920</a>).
+Packages released before this was added have publishers with a blank environment, which
+accept any environment. Leave those as they are.</p>
+<p>To move a package that is already on PyPI into the monorepo, one of its owners adds the
+same values, with the environment left blank, under the project's Settings &gt; Publishing.</p>
 <p>A pending publisher does not create the project, so a new package keeps returning 404
 on PyPI until its first upload, and the preflight fails on it.
 Pass <code>--new-packages-registered</code> to <code>coordinated_release.sh</code> or <code>release_preflight.py</code>
 (or tick the matching box in "Release Check") to report these packages as warnings
 instead of failures.</p>
 <h3 id="holding-a-package-back">Holding a package back<a class="headerlink" href="#holding-a-package-back" title="Permanent link">&para;</a></h3>
-<p>Set the following in that package's <code>pyproject.toml</code>.
+<p>Packages in <code>packages/wip</code> are never published.
+To hold back any other package, set the following in its <code>pyproject.toml</code>.
 It will still be tested, but will not be tagged or published:</p>
 <div class="language-toml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[tool.teamtomo]</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">publish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </span></code></pre></div>
 <p>Keep a held-back package in the root <code>dependencies</code> if an earlier version is on PyPI:
 <code>pip install teamtomo</code> then resolves to that version.
-Deploy tests the <code>teamtomo</code> meta-package by running every package's tests with only the
-root dependencies installed, so removing it from there fails that step.
-A package that has never been published cannot be in the root <code>dependencies</code> while held
-back, because <code>pip install teamtomo</code> would not resolve.</p>
+Remove one that has never been published, because <code>pip install teamtomo</code> would not resolve.
+Deploy skips the tests of held-back packages, since the <code>teamtomo</code> meta-package may not
+install them; CI still runs them.</p>
 <h2 id="citationcff">CITATION.cff<a class="headerlink" href="#citationcff" title="Permanent link">&para;</a></h2>
 <p>The author list is refreshed by the <code>Update CITATION authors</code> workflow, which runs monthly and opens a pull request.
 It is deliberately <strong>not</strong> part of the release path: it used to run mid-release and could abort a release before any package was tagged.</p>
