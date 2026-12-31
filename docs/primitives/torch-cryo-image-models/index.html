@@ -14,38 +14,38 @@
         <meta name="author" content="TeamTomo">
       
       
-        <link rel="canonical" href="https://teamtomo.org/docs/primitives/torch-tilt-series/examples/load_from_aretomo/">
+        <link rel="canonical" href="https://teamtomo.org/docs/primitives/torch-cryo-image-models/">
       
       
       
       
-        <link rel="prev" href="../../api/">
+        <link rel="prev" href="../torch-calculate-electrostatic-potential/api/">
       
       
-        <link rel="next" href="../../../torch-transform-image/">
+        <link rel="next" href="./ctf_conventions/">
       
       
         
       
       
-      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="zensical-0.1.4">
     
     
       
-        <title>Load a tilt series from AreTomo output - TeamTomo</title>
+        <title>Overview - TeamTomo</title>
       
     
     
       
         
       
-      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
       
       
       
@@ -65,9 +65,9 @@
       
     
     
-      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -103,7 +103,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../../.." title="TeamTomo" class="md-header__button md-logo" aria-label="TeamTomo" data-md-component="logo">
+    <a href="../.." title="TeamTomo" class="md-header__button md-logo" aria-label="TeamTomo" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
@@ -124,7 +124,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Load a tilt series from AreTomo output
+              Overview
             
           </span>
         </div>
@@ -219,7 +219,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="../../../.." class="md-tabs__link">
+      <a href="../.." class="md-tabs__link">
         
   
   Home
@@ -250,7 +250,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../getting-started/" class="md-tabs__link">
+        <a href="../../getting-started/" class="md-tabs__link">
           
   
   Getting started
@@ -311,12 +311,14 @@
       
         
       
+        
+      
     
     
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../../" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
   Primitives
@@ -384,7 +386,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../algorithms/" class="md-tabs__link">
+        <a href="../../algorithms/" class="md-tabs__link">
           
   
   Algorithms
@@ -430,7 +432,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../io/" class="md-tabs__link">
+        <a href="../../io/" class="md-tabs__link">
           
   
   I/O
@@ -462,7 +464,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../utils/" class="md-tabs__link">
+        <a href="../../utils/" class="md-tabs__link">
           
   
   Utilities
@@ -479,7 +481,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="../../../../examples/" class="md-tabs__link">
+      <a href="../../examples/" class="md-tabs__link">
         
   
   Examples
@@ -514,7 +516,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../developer/" class="md-tabs__link">
+        <a href="../../developer/" class="md-tabs__link">
           
   
   Contributing
@@ -547,7 +549,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../../.." title="TeamTomo" class="md-nav__button md-logo" aria-label="TeamTomo" data-md-component="logo">
+    <a href="../.." title="TeamTomo" class="md-nav__button md-logo" aria-label="TeamTomo" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
@@ -577,7 +579,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../.." class="md-nav__link">
+      <a href="../.." class="md-nav__link">
         
   
   
@@ -630,7 +632,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../getting-started/" class="md-nav__link ">
+            <a href="../../getting-started/" class="md-nav__link ">
               
   
   
@@ -673,7 +675,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../getting-started/installation/" class="md-nav__link">
+      <a href="../../getting-started/installation/" class="md-nav__link">
         
   
   
@@ -700,7 +702,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../getting-started/conventions/" class="md-nav__link">
+      <a href="../../getting-started/conventions/" class="md-nav__link">
         
   
   
@@ -779,6 +781,8 @@
       
         
       
+        
+      
     
     
     
@@ -799,7 +803,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../" class="md-nav__link ">
+            <a href="../" class="md-nav__link ">
               
   
   
@@ -870,7 +874,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-affine-utils/" class="md-nav__link ">
+            <a href="../torch-affine-utils/" class="md-nav__link ">
               
   
   
@@ -913,7 +917,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-affine-utils/api/" class="md-nav__link">
+      <a href="../torch-affine-utils/api/" class="md-nav__link">
         
   
   
@@ -977,7 +981,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-calculate-electrostatic-potential/" class="md-nav__link ">
+            <a href="../torch-calculate-electrostatic-potential/" class="md-nav__link ">
               
   
   
@@ -1020,7 +1024,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-calculate-electrostatic-potential/api/" class="md-nav__link">
+      <a href="../torch-calculate-electrostatic-potential/api/" class="md-nav__link">
         
   
   
@@ -1053,8 +1057,10 @@
                   
   
   
+    
   
   
+  
     
     
       
@@ -1064,6 +1070,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1076,22 +1086,22 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" checked>
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-ctf/" class="md-nav__link ">
+            <a href="././" class="md-nav__link md-nav__link--active">
               
   
   
   <span class="md-ellipsis">
     
   
-  torch-ctf
+  torch-cryo-image-models
 
     
   </span>
@@ -1101,19 +1111,19 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+              <label class="md-nav__link md-nav__link--active" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="true">
             <label class="md-nav__title" for="__nav_3_4">
               <span class="md-nav__icon md-icon"></span>
               
   
-  torch-ctf
+  torch-cryo-image-models
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1127,7 +1137,34 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-ctf/api/" class="md-nav__link">
+      <a href="./ctf_conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CTF conventions in torch-cryo-image-models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./api/" class="md-nav__link">
         
   
   
@@ -1142,6 +1179,97 @@
   
 
       </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4_4" id="__nav_3_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./examples/load_from_aretomo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Load a tilt series from AreTomo output
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
@@ -1167,8 +1295,6 @@
       
         
           
-        
-      
         
       
         
@@ -1193,14 +1319,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-cubic-spline-grids/" class="md-nav__link ">
+            <a href="../torch-ctf/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-  torch-cubic-spline-grids
+  torch-ctf
 
     
   </span>
@@ -1222,6 +1348,115 @@
               <span class="md-nav__icon md-icon"></span>
               
   
+  torch-ctf
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../torch-ctf/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../torch-cubic-spline-grids/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  torch-cubic-spline-grids
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
   torch-cubic-spline-grids
 
             </label>
@@ -1236,7 +1471,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-cubic-spline-grids/api/" class="md-nav__link">
+      <a href="../torch-cubic-spline-grids/api/" class="md-nav__link">
         
   
   
@@ -1282,10 +1517,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_5_3" id="__nav_3_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_6_3" id="__nav_3_6_3_label" tabindex="0">
             
   
   
@@ -1303,8 +1538,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_5_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_5_3">
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_3">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1320,7 +1555,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-cubic-spline-grids/examples/optimise_1d_grid_model/" class="md-nav__link">
+      <a href="../torch-cubic-spline-grids/examples/optimise_1d_grid_model/" class="md-nav__link">
         
   
   
@@ -1347,7 +1582,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-cubic-spline-grids/examples/optimise_2d_grid_model/" class="md-nav__link">
+      <a href="../torch-cubic-spline-grids/examples/optimise_2d_grid_model/" class="md-nav__link">
         
   
   
@@ -1418,11 +1653,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-find-peaks/" class="md-nav__link ">
+            <a href="../torch-find-peaks/" class="md-nav__link ">
               
   
   
@@ -1439,15 +1674,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_6">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1465,7 +1700,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-find-peaks/api/" class="md-nav__link">
+      <a href="../torch-find-peaks/api/" class="md-nav__link">
         
   
   
@@ -1513,10 +1748,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_6_3" id="__nav_3_6_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7_3" id="__nav_3_7_3_label" tabindex="0">
             
   
   
@@ -1534,8 +1769,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_6_3">
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_7_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7_3">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1551,7 +1786,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-find-peaks/examples/find_golds/" class="md-nav__link">
+      <a href="../torch-find-peaks/examples/find_golds/" class="md-nav__link">
         
   
   
@@ -1578,7 +1813,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-find-peaks/examples/fit_2dtm_peaks/" class="md-nav__link">
+      <a href="../torch-find-peaks/examples/fit_2dtm_peaks/" class="md-nav__link">
         
   
   
@@ -1605,7 +1840,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-find-peaks/examples/plot_gaussians/" class="md-nav__link">
+      <a href="../torch-find-peaks/examples/plot_gaussians/" class="md-nav__link">
         
   
   
@@ -1674,125 +1909,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-fourier-filter/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  torch-fourier-filter
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_7">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  torch-fourier-filter
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../torch-fourier-filter/api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-fourier-rescale/" class="md-nav__link ">
+            <a href="../torch-fourier-filter/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-  torch-fourier-rescale
+  torch-fourier-filter
 
     
   </span>
@@ -1814,7 +1942,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  torch-fourier-rescale
+  torch-fourier-filter
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1828,7 +1956,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-fourier-rescale/api/" class="md-nav__link">
+      <a href="../torch-fourier-filter/api/" class="md-nav__link">
         
   
   
@@ -1892,14 +2020,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-fourier-shell-correlation/" class="md-nav__link ">
+            <a href="../torch-fourier-rescale/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-  torch-fourier-shell-correlation
+  torch-fourier-rescale
 
     
   </span>
@@ -1921,7 +2049,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  torch-fourier-shell-correlation
+  torch-fourier-rescale
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1935,7 +2063,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-fourier-shell-correlation/api/" class="md-nav__link">
+      <a href="../torch-fourier-rescale/api/" class="md-nav__link">
         
   
   
@@ -1999,14 +2127,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-fourier-shift/" class="md-nav__link ">
+            <a href="../torch-fourier-shell-correlation/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-  torch-fourier-shift
+  torch-fourier-shell-correlation
 
     
   </span>
@@ -2028,6 +2156,113 @@
               <span class="md-nav__icon md-icon"></span>
               
   
+  torch-fourier-shell-correlation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../torch-fourier-shell-correlation/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../torch-fourier-shift/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  torch-fourier-shift
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_11" id="__nav_3_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
   torch-fourier-shift
 
             </label>
@@ -2042,7 +2277,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-fourier-shift/api/" class="md-nav__link">
+      <a href="../torch-fourier-shift/api/" class="md-nav__link">
         
   
   
@@ -2104,11 +2339,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_12" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-fourier-slice/" class="md-nav__link ">
+            <a href="../torch-fourier-slice/" class="md-nav__link ">
               
   
   
@@ -2125,15 +2360,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_11" id="__nav_3_11_label" tabindex="">
+              <label class="md-nav__link " for="__nav_3_12" id="__nav_3_12_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_11">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_12">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2151,7 +2386,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-fourier-slice/api/" class="md-nav__link">
+      <a href="../torch-fourier-slice/api/" class="md-nav__link">
         
   
   
@@ -2197,10 +2432,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_12_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_11_3" id="__nav_3_11_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_12_3" id="__nav_3_12_3_label" tabindex="0">
             
   
   
@@ -2218,8 +2453,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_11_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_11_3">
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_12_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_12_3">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2235,7 +2470,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-fourier-slice/examples/lines_from_tilt_series/" class="md-nav__link">
+      <a href="../torch-fourier-slice/examples/lines_from_tilt_series/" class="md-nav__link">
         
   
   
@@ -2262,7 +2497,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-fourier-slice/examples/ribosome_reconstruction_demo/" class="md-nav__link">
+      <a href="../torch-fourier-slice/examples/ribosome_reconstruction_demo/" class="md-nav__link">
         
   
   
@@ -2331,125 +2566,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_12" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-grid-utils/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  torch-grid-utils
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_3_12" id="__nav_3_12_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_12">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  torch-grid-utils
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../torch-grid-utils/api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_13" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-image-interpolation/" class="md-nav__link ">
+            <a href="../torch-grid-utils/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-  torch-image-interpolation
+  torch-grid-utils
 
     
   </span>
@@ -2471,7 +2599,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  torch-image-interpolation
+  torch-grid-utils
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2485,7 +2613,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-image-interpolation/api/" class="md-nav__link">
+      <a href="../torch-grid-utils/api/" class="md-nav__link">
         
   
   
@@ -2549,14 +2677,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-scattering/" class="md-nav__link ">
+            <a href="../torch-image-interpolation/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-  torch-scattering
+  torch-image-interpolation
 
     
   </span>
@@ -2578,6 +2706,113 @@
               <span class="md-nav__icon md-icon"></span>
               
   
+  torch-image-interpolation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../torch-image-interpolation/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_15" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../torch-scattering/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  torch-scattering
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_15" id="__nav_3_15_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_15">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
   torch-scattering
 
             </label>
@@ -2592,7 +2827,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-scattering/api/" class="md-nav__link">
+      <a href="../torch-scattering/api/" class="md-nav__link">
         
   
   
@@ -2654,11 +2889,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_15" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-so3/" class="md-nav__link ">
+            <a href="../torch-so3/" class="md-nav__link ">
               
   
   
@@ -2675,15 +2910,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_15" id="__nav_3_15_label" tabindex="">
+              <label class="md-nav__link " for="__nav_3_16" id="__nav_3_16_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_15_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_15">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_16">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2701,7 +2936,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-so3/api/" class="md-nav__link">
+      <a href="../torch-so3/api/" class="md-nav__link">
         
   
   
@@ -2745,10 +2980,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_15_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_15_3" id="__nav_3_15_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_16_3" id="__nav_3_16_3_label" tabindex="0">
             
   
   
@@ -2766,8 +3001,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_15_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_15_3">
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_16_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_16_3">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2783,7 +3018,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-so3/examples/hierarchical_s2_grid_demo/" class="md-nav__link">
+      <a href="../torch-so3/examples/hierarchical_s2_grid_demo/" class="md-nav__link">
         
   
   
@@ -2852,11 +3087,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-structure-manipulation/" class="md-nav__link ">
+            <a href="../torch-structure-manipulation/" class="md-nav__link ">
               
   
   
@@ -2873,15 +3108,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+              <label class="md-nav__link " for="__nav_3_17" id="__nav_3_17_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_16">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_17">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2899,7 +3134,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-structure-manipulation/api/" class="md-nav__link">
+      <a href="../torch-structure-manipulation/api/" class="md-nav__link">
         
   
   
@@ -2959,11 +3194,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_17" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_18" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-subpixel-crop/" class="md-nav__link ">
+            <a href="../torch-subpixel-crop/" class="md-nav__link ">
               
   
   
@@ -2971,117 +3206,6 @@
     
   
   torch-subpixel-crop
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_3_17" id="__nav_3_17_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_17_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_17">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  torch-subpixel-crop
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../torch-subpixel-crop/api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-    
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_18" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  torch-tilt-series
 
     
   </span>
@@ -3098,12 +3222,12 @@
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_18_label" aria-expanded="true">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_18_label" aria-expanded="false">
             <label class="md-nav__title" for="__nav_3_18">
               <span class="md-nav__icon md-icon"></span>
               
   
-  torch-tilt-series
+  torch-subpixel-crop
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -3117,7 +3241,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/" class="md-nav__link">
+      <a href="../torch-subpixel-crop/api/" class="md-nav__link">
         
   
   
@@ -3132,109 +3256,6 @@
   
 
       </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-    
-  
-  
-  
-    
-    
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_18_3" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_3_18_3" id="__nav_3_18_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Examples
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_18_3_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_3_18_3">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Examples
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      
-      
-      
-        
-      
-      
-      <a href="././" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Load a tilt series from AreTomo output
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-    </li>
-  
-
-                
-              
-            </ul>
-          </nav>
-        
-      
     </li>
   
 
@@ -3284,14 +3305,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../torch-transform-image/" class="md-nav__link ">
+            <a href="../torch-tilt-series/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-  torch-transform-image
+  torch-tilt-series (moved)
 
     
   </span>
@@ -3313,6 +3334,113 @@
               <span class="md-nav__icon md-icon"></span>
               
   
+  torch-tilt-series (moved)
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../torch-tilt-series/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_20" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../torch-transform-image/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  torch-transform-image
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_20" id="__nav_3_20_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_20_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_20">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
   torch-transform-image
 
             </label>
@@ -3327,7 +3455,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../torch-transform-image/api/" class="md-nav__link">
+      <a href="../torch-transform-image/api/" class="md-nav__link">
         
   
   
@@ -3434,7 +3562,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/" class="md-nav__link ">
+            <a href="../../algorithms/" class="md-nav__link ">
               
   
   
@@ -3502,7 +3630,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-2dtm/" class="md-nav__link ">
+            <a href="../../algorithms/torch-2dtm/" class="md-nav__link ">
               
   
   
@@ -3545,7 +3673,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-2dtm/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-2dtm/api/" class="md-nav__link">
         
   
   
@@ -3606,7 +3734,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-cryoeraser/" class="md-nav__link ">
+            <a href="../../algorithms/torch-cryoeraser/" class="md-nav__link ">
               
   
   
@@ -3649,7 +3777,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-cryoeraser/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-cryoeraser/api/" class="md-nav__link">
         
   
   
@@ -3710,7 +3838,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-ctf-estimation/" class="md-nav__link ">
+            <a href="../../algorithms/torch-ctf-estimation/" class="md-nav__link ">
               
   
   
@@ -3753,7 +3881,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-ctf-estimation/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-ctf-estimation/api/" class="md-nav__link">
         
   
   
@@ -3814,7 +3942,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-estimate-tomogram-misalignment/" class="md-nav__link ">
+            <a href="../../algorithms/torch-estimate-tomogram-misalignment/" class="md-nav__link ">
               
   
   
@@ -3857,7 +3985,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-estimate-tomogram-misalignment/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-estimate-tomogram-misalignment/api/" class="md-nav__link">
         
   
   
@@ -3918,7 +4046,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-fit-in-map/" class="md-nav__link ">
+            <a href="../../algorithms/torch-fit-in-map/" class="md-nav__link ">
               
   
   
@@ -3961,7 +4089,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-fit-in-map/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-fit-in-map/api/" class="md-nav__link">
         
   
   
@@ -4022,7 +4150,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-local-resolution/" class="md-nav__link ">
+            <a href="../../algorithms/torch-local-resolution/" class="md-nav__link ">
               
   
   
@@ -4065,7 +4193,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-local-resolution/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-local-resolution/api/" class="md-nav__link">
         
   
   
@@ -4126,7 +4254,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-motion-correction/" class="md-nav__link ">
+            <a href="../../algorithms/torch-motion-correction/" class="md-nav__link ">
               
   
   
@@ -4169,7 +4297,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-motion-correction/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-motion-correction/api/" class="md-nav__link">
         
   
   
@@ -4232,7 +4360,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-reconstruct-tomogram/" class="md-nav__link ">
+            <a href="../../algorithms/torch-reconstruct-tomogram/" class="md-nav__link ">
               
   
   
@@ -4275,7 +4403,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-reconstruct-tomogram/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-reconstruct-tomogram/api/" class="md-nav__link">
         
   
   
@@ -4361,7 +4489,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-reconstruct-tomogram/examples/pipeline/" class="md-nav__link">
+      <a href="../../algorithms/torch-reconstruct-tomogram/examples/pipeline/" class="md-nav__link">
         
   
   
@@ -4388,7 +4516,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-reconstruct-tomogram/examples/reconstruct_from_aretomo/" class="md-nav__link">
+      <a href="../../algorithms/torch-reconstruct-tomogram/examples/reconstruct_from_aretomo/" class="md-nav__link">
         
   
   
@@ -4415,7 +4543,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-reconstruct-tomogram/examples/reconstruct_from_etomo/" class="md-nav__link">
+      <a href="../../algorithms/torch-reconstruct-tomogram/examples/reconstruct_from_etomo/" class="md-nav__link">
         
   
   
@@ -4485,7 +4613,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-refine-tilt-axis-angle/" class="md-nav__link ">
+            <a href="../../algorithms/torch-refine-tilt-axis-angle/" class="md-nav__link ">
               
   
   
@@ -4528,7 +4656,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-refine-tilt-axis-angle/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-refine-tilt-axis-angle/api/" class="md-nav__link">
         
   
   
@@ -4589,7 +4717,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-segment-micrograph/" class="md-nav__link ">
+            <a href="../../algorithms/torch-segment-micrograph/" class="md-nav__link ">
               
   
   
@@ -4632,7 +4760,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-segment-micrograph/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-segment-micrograph/api/" class="md-nav__link">
         
   
   
@@ -4693,7 +4821,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-segment-tomogram/" class="md-nav__link ">
+            <a href="../../algorithms/torch-segment-tomogram/" class="md-nav__link ">
               
   
   
@@ -4736,7 +4864,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-segment-tomogram/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-segment-tomogram/api/" class="md-nav__link">
         
   
   
@@ -4799,7 +4927,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-simulate-image/" class="md-nav__link ">
+            <a href="../../algorithms/torch-simulate-image/" class="md-nav__link ">
               
   
   
@@ -4842,7 +4970,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-simulate-image/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-simulate-image/api/" class="md-nav__link">
         
   
   
@@ -4932,7 +5060,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-simulate-image/examples/differentiate_pose/" class="md-nav__link">
+      <a href="../../algorithms/torch-simulate-image/examples/differentiate_pose/" class="md-nav__link">
         
   
   
@@ -4959,7 +5087,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-simulate-image/examples/simulate_micrograph_from_pdb/" class="md-nav__link">
+      <a href="../../algorithms/torch-simulate-image/examples/simulate_micrograph_from_pdb/" class="md-nav__link">
         
   
   
@@ -4986,7 +5114,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-simulate-image/examples/simulate_micrograph_with_solvent/" class="md-nav__link">
+      <a href="../../algorithms/torch-simulate-image/examples/simulate_micrograph_with_solvent/" class="md-nav__link">
         
   
   
@@ -5013,7 +5141,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-simulate-image/examples/simulate_movies_to_tomogram/" class="md-nav__link">
+      <a href="../../algorithms/torch-simulate-image/examples/simulate_movies_to_tomogram/" class="md-nav__link">
         
   
   
@@ -5040,7 +5168,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-simulate-image/examples/simulate_tilt_series_slab/" class="md-nav__link">
+      <a href="../../algorithms/torch-simulate-image/examples/simulate_tilt_series_slab/" class="md-nav__link">
         
   
   
@@ -5110,7 +5238,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-tilt-selection/" class="md-nav__link ">
+            <a href="../../algorithms/torch-tilt-selection/" class="md-nav__link ">
               
   
   
@@ -5153,7 +5281,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-tilt-selection/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-tilt-selection/api/" class="md-nav__link">
         
   
   
@@ -5214,7 +5342,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-tiltxcorr/" class="md-nav__link ">
+            <a href="../../algorithms/torch-tiltxcorr/" class="md-nav__link ">
               
   
   
@@ -5257,7 +5385,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-tiltxcorr/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-tiltxcorr/api/" class="md-nav__link">
         
   
   
@@ -5318,7 +5446,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-tsa-fiducial-tracking/" class="md-nav__link ">
+            <a href="../../algorithms/torch-tsa-fiducial-tracking/" class="md-nav__link ">
               
   
   
@@ -5361,7 +5489,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-tsa-fiducial-tracking/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-tsa-fiducial-tracking/api/" class="md-nav__link">
         
   
   
@@ -5422,7 +5550,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-tsa-fit-to-tracks/" class="md-nav__link ">
+            <a href="../../algorithms/torch-tsa-fit-to-tracks/" class="md-nav__link ">
               
   
   
@@ -5465,7 +5593,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-tsa-fit-to-tracks/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-tsa-fit-to-tracks/api/" class="md-nav__link">
         
   
   
@@ -5526,7 +5654,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-tsa-minimize-learned-misalignment/" class="md-nav__link ">
+            <a href="../../algorithms/torch-tsa-minimize-learned-misalignment/" class="md-nav__link ">
               
   
   
@@ -5569,7 +5697,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-tsa-minimize-learned-misalignment/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-tsa-minimize-learned-misalignment/api/" class="md-nav__link">
         
   
   
@@ -5630,7 +5758,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/torch-tsa-projection-matching/" class="md-nav__link ">
+            <a href="../../algorithms/torch-tsa-projection-matching/" class="md-nav__link ">
               
   
   
@@ -5673,7 +5801,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/torch-tsa-projection-matching/api/" class="md-nav__link">
+      <a href="../../algorithms/torch-tsa-projection-matching/api/" class="md-nav__link">
         
   
   
@@ -5734,7 +5862,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/ttts-level-sample/" class="md-nav__link ">
+            <a href="../../algorithms/ttts-level-sample/" class="md-nav__link ">
               
   
   
@@ -5777,7 +5905,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/ttts-level-sample/api/" class="md-nav__link">
+      <a href="../../algorithms/ttts-level-sample/api/" class="md-nav__link">
         
   
   
@@ -5838,7 +5966,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../algorithms/ttts-pick-from-segmentation/" class="md-nav__link ">
+            <a href="../../algorithms/ttts-pick-from-segmentation/" class="md-nav__link ">
               
   
   
@@ -5881,7 +6009,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../algorithms/ttts-pick-from-segmentation/api/" class="md-nav__link">
+      <a href="../../algorithms/ttts-pick-from-segmentation/api/" class="md-nav__link">
         
   
   
@@ -5966,7 +6094,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/" class="md-nav__link ">
+            <a href="../../io/" class="md-nav__link ">
               
   
   
@@ -6034,7 +6162,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/alnfile/" class="md-nav__link ">
+            <a href="../../io/alnfile/" class="md-nav__link ">
               
   
   
@@ -6077,7 +6205,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/alnfile/api/" class="md-nav__link">
+      <a href="../../io/alnfile/api/" class="md-nav__link">
         
   
   
@@ -6138,7 +6266,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/dynamotable/" class="md-nav__link ">
+            <a href="../../io/dynamotable/" class="md-nav__link ">
               
   
   
@@ -6181,7 +6309,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/dynamotable/api/" class="md-nav__link">
+      <a href="../../io/dynamotable/api/" class="md-nav__link">
         
   
   
@@ -6242,7 +6370,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/eerfile/" class="md-nav__link ">
+            <a href="../../io/eerfile/" class="md-nav__link ">
               
   
   
@@ -6285,7 +6413,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/eerfile/api/" class="md-nav__link">
+      <a href="../../io/eerfile/api/" class="md-nav__link">
         
   
   
@@ -6346,7 +6474,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/emfile/" class="md-nav__link ">
+            <a href="../../io/emfile/" class="md-nav__link ">
               
   
   
@@ -6389,7 +6517,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/emfile/api/" class="md-nav__link">
+      <a href="../../io/emfile/api/" class="md-nav__link">
         
   
   
@@ -6450,7 +6578,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/etomofiles/" class="md-nav__link ">
+            <a href="../../io/etomofiles/" class="md-nav__link ">
               
   
   
@@ -6493,7 +6621,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/etomofiles/api/" class="md-nav__link">
+      <a href="../../io/etomofiles/api/" class="md-nav__link">
         
   
   
@@ -6562,7 +6690,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/imodmodel/" class="md-nav__link ">
+            <a href="../../io/imodmodel/" class="md-nav__link ">
               
   
   
@@ -6605,7 +6733,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/imodmodel/object_api/" class="md-nav__link">
+      <a href="../../io/imodmodel/object_api/" class="md-nav__link">
         
   
   
@@ -6632,7 +6760,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/imodmodel/slicer_angles/" class="md-nav__link">
+      <a href="../../io/imodmodel/slicer_angles/" class="md-nav__link">
         
   
   
@@ -6659,7 +6787,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/imodmodel/z_coordinate_system_note/" class="md-nav__link">
+      <a href="../../io/imodmodel/z_coordinate_system_note/" class="md-nav__link">
         
   
   
@@ -6686,7 +6814,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/imodmodel/api/" class="md-nav__link">
+      <a href="../../io/imodmodel/api/" class="md-nav__link">
         
   
   
@@ -6772,7 +6900,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/imodmodel/examples/export_mesh/" class="md-nav__link">
+      <a href="../../io/imodmodel/examples/export_mesh/" class="md-nav__link">
         
   
   
@@ -6799,7 +6927,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/imodmodel/examples/read_mesh/" class="md-nav__link">
+      <a href="../../io/imodmodel/examples/read_mesh/" class="md-nav__link">
         
   
   
@@ -6826,7 +6954,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/imodmodel/examples/smiley/" class="md-nav__link">
+      <a href="../../io/imodmodel/examples/smiley/" class="md-nav__link">
         
   
   
@@ -6898,7 +7026,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/mdocfile/" class="md-nav__link ">
+            <a href="../../io/mdocfile/" class="md-nav__link ">
               
   
   
@@ -6941,7 +7069,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/mdocfile/writing/" class="md-nav__link">
+      <a href="../../io/mdocfile/writing/" class="md-nav__link">
         
   
   
@@ -6968,7 +7096,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/mdocfile/api/" class="md-nav__link">
+      <a href="../../io/mdocfile/api/" class="md-nav__link">
         
   
   
@@ -7029,7 +7157,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/mmdf/" class="md-nav__link ">
+            <a href="../../io/mmdf/" class="md-nav__link ">
               
   
   
@@ -7072,7 +7200,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/mmdf/api/" class="md-nav__link">
+      <a href="../../io/mmdf/api/" class="md-nav__link">
         
   
   
@@ -7135,7 +7263,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../io/starfile/" class="md-nav__link ">
+            <a href="../../io/starfile/" class="md-nav__link ">
               
   
   
@@ -7178,7 +7306,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/starfile/api/" class="md-nav__link">
+      <a href="../../io/starfile/api/" class="md-nav__link">
         
   
   
@@ -7264,7 +7392,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/starfile/examples/merging/" class="md-nav__link">
+      <a href="../../io/starfile/examples/merging/" class="md-nav__link">
         
   
   
@@ -7291,7 +7419,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/starfile/examples/multi_block/" class="md-nav__link">
+      <a href="../../io/starfile/examples/multi_block/" class="md-nav__link">
         
   
   
@@ -7318,7 +7446,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../io/starfile/examples/single_block/" class="md-nav__link">
+      <a href="../../io/starfile/examples/single_block/" class="md-nav__link">
         
   
   
@@ -7398,7 +7526,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../utils/" class="md-nav__link ">
+            <a href="../../utils/" class="md-nav__link ">
               
   
   
@@ -7466,7 +7594,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../utils/teamtomo-basemodel/" class="md-nav__link ">
+            <a href="../../utils/teamtomo-basemodel/" class="md-nav__link ">
               
   
   
@@ -7509,7 +7637,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../utils/teamtomo-basemodel/api/" class="md-nav__link">
+      <a href="../../utils/teamtomo-basemodel/api/" class="md-nav__link">
         
   
   
@@ -7570,7 +7698,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../utils/teamtomo-mojo-utils/" class="md-nav__link ">
+            <a href="../../utils/teamtomo-mojo-utils/" class="md-nav__link ">
               
   
   
@@ -7613,7 +7741,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../utils/teamtomo-mojo-utils/api/" class="md-nav__link">
+      <a href="../../utils/teamtomo-mojo-utils/api/" class="md-nav__link">
         
   
   
@@ -7657,7 +7785,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../examples/" class="md-nav__link">
+      <a href="../../examples/" class="md-nav__link">
         
   
   
@@ -7714,7 +7842,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../developer/" class="md-nav__link ">
+            <a href="../../developer/" class="md-nav__link ">
               
   
   
@@ -7757,7 +7885,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../developer/algorithm-fast-backends/" class="md-nav__link">
+      <a href="../../developer/algorithm-fast-backends/" class="md-nav__link">
         
   
   
@@ -7784,7 +7912,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../developer/create-new-package/" class="md-nav__link">
+      <a href="../../developer/create-new-package/" class="md-nav__link">
         
   
   
@@ -7811,7 +7939,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../developer/package-versioning-policy/" class="md-nav__link">
+      <a href="../../developer/package-versioning-policy/" class="md-nav__link">
         
   
   
@@ -7838,7 +7966,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../developer/release-instructions/" class="md-nav__link">
+      <a href="../../developer/release-instructions/" class="md-nav__link">
         
   
   
@@ -7883,6 +8011,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -7894,6 +8027,125 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Installation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exposures-and-detector-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exposures and detector corrections
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exposures and detector corrections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Orientation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-the-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Order of the corrections
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tilt-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tilt series
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tilt series">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ctf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CTF
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reconstruction
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example gallery
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#license" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        License
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -7918,7 +8170,7 @@
   
   
     <li class="md-path__item">
-      <a href="../../../.." class="md-path__link">
+      <a href="../.." class="md-path__link">
         
   
   <span class="md-ellipsis">
@@ -7977,12 +8229,14 @@
       
         
       
+        
+      
     
     
     
     
       <li class="md-path__item">
-        <a href="../../../" class="md-path__link">
+        <a href="../" class="md-path__link">
           
   
   <span class="md-ellipsis">
@@ -8009,30 +8263,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-path__item">
-        <a href="../../" class="md-path__link">
-          
-  
-  <span class="md-ellipsis">
-    torch-tilt-series
-  </span>
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-    
-    
-      
         
       
     
@@ -8044,7 +8274,7 @@
           
   
   <span class="md-ellipsis">
-    Examples
+    torch-cryo-image-models
   </span>
 
         </a>
@@ -8066,49 +8296,156 @@
   
 
 
-<h1 id="load-a-tilt-series-from-aretomo-output">Load a tilt series from AreTomo output<a class="headerlink" href="#load-a-tilt-series-from-aretomo-output" title="Permanent link">&para;</a></h1>
-<div class="admonition note">
-<p class="admonition-title">Script</p>
-<p><a href="https://github.com/teamtomo/teamtomo/blob/main/packages/primitives/torch-tilt-series/examples/load_from_aretomo.py"><code>packages/primitives/torch-tilt-series/examples/load_from_aretomo.py</code></a>. Download it to run it yourself.</p>
-</div>
-<p>Reads the alignment from an AreTomo <code>.aln</code> file and projects a 3D point into every
-tilt image. Needs the optional IO dependencies: <code>pip install torch-tilt-series[io]</code>.
-Replace the paths and pixel spacing with your own.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_tilt_series</span><span class="w"> </span><span class="kn">import</span> <span class="n">TiltSeries</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Paths to AreTomo alignment file and raw tilt stack</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">ALN_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/path/to/your/alignment.aln"</span><span class="p">)</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">TILT_STACK_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/path/to/your/tilt_stack.mrc"</span><span class="p">)</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># Choose device</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">DEVICE</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># Pixel spacing in Angstroms (required)</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="c1"># AreTomo .aln files contain shifts in pixels, this converts them to Angstroms</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">PIXEL_SPACING</span> <span class="o">=</span> <span class="mf">6.192</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># Load tilt series from AreTomo output</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">tilt_series</span> <span class="o">=</span> <span class="n">TiltSeries</span><span class="o">.</span><span class="n">from_aretomo_output</span><span class="p">(</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">aln_path</span><span class="o">=</span><span class="n">ALN_PATH</span><span class="p">,</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">pixel_spacing</span><span class="o">=</span><span class="n">PIXEL_SPACING</span><span class="p">,</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">image_path</span><span class="o">=</span><span class="n">TILT_STACK_PATH</span><span class="p">,</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">,</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">)</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="c1"># Project a 3D point (zyx, Angstroms, relative to tomogram center) into each</span>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="c1"># tilt -&gt; 2D detector positions (yx, Angstroms, relative to detector center)</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="n">points_zyx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]],</span> <span class="n">device</span><span class="o">=</span><span class="n">DEVICE</span><span class="p">)</span>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="n">projected_yx</span> <span class="o">=</span> <span class="n">tilt_series</span><span class="o">.</span><span class="n">project_points</span><span class="p">(</span><span class="n">points_zyx</span><span class="p">)</span>
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="c1"># tilt_series.image_path / tilt_series.image_indices describe where the</span>
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="c1"># matching raw tilt images live and how to select/order them; TiltSeries</span>
-</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="c1"># itself never loads image data. See torch-reconstruct-tomogram for loading,</span>
-</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="c1"># normalizing, and extracting subtilt-series / reconstructing subvolumes.</span>
+<h1 id="torch-cryo-image-models">torch-cryo-image-models<a class="headerlink" href="#torch-cryo-image-models" title="Permanent link">&para;</a></h1>
+<p>Data models for cryo-EM and cryo-ET images, with their metadata and the
+preprocessing applied to them: <code>Exposure</code>, the frames of one dose-fractionated
+exposure, with the detector corrections applied before motion correction, and
+<code>TiltSeries</code>, the alignment geometry of a tilt series, with the loading and
+preprocessing of its images. Motion correction turns an exposure into a
+micrograph, as reconstruction turns a tilt series into a tomogram.</p>
+<h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-cryo-image-models
 </span></code></pre></div>
+<p>To load alignment data from AreTomo, ETOMO or Warp files, or raw tilt images via
+<code>load_tilt_series_images()</code>, install the optional IO dependencies:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-cryo-image-models<span class="o">[</span>io<span class="o">]</span>
+</span></code></pre></div>
+<h2 id="exposures-and-detector-corrections">Exposures and detector corrections<a class="headerlink" href="#exposures-and-detector-corrections" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>Exposure</code>: the pixel spacing, dose per frame (one value or one per frame),
+  pre-exposure and voltage of one exposure, with its <code>(t, h, w)</code> frames or, when
+  they aren't loaded, just their number (<code>n_frames</code>) and the movie file
+  (<code>frames_path</code>, never read by this package), and optionally their CTF (a
+  <code>torch_ctf.CTF</code> at the image centre) and motion (<code>frame_shifts</code> per frame and a
+  <code>local_shifts_2d</code> model), the counterparts of a <code>TiltSeries</code>' CTF and alignment.
+  <code>frame_positions</code> places points of the aligned exposure on every frame.</li>
+<li><code>orient_reference</code>: orient a gain or dark reference onto the frames.</li>
+<li><code>orientation_from_motioncor</code>: the orientation for MotionCor2's <code>-RotGain</code> /
+  <code>-FlipGain</code> and RELION's <code>--gain_rot</code> / <code>--gain_flip</code>.</li>
+<li><code>find_reference_orientation</code>: rank the orientations of a gain by how well the
+  raw frames match it.</li>
+<li><code>subtract_dark</code>, <code>apply_gain</code>: apply an oriented dark or gain reference.</li>
+<li><code>correct_defects</code>: replace the pixels of a boolean defect mask (a defect map, bad
+  lines, a converted defect file) with the mean of their good neighbours, Poisson
+  noise or zero.</li>
+<li><code>find_hot_pixels</code>, <code>remove_hot_pixels</code>: pixels that stand out from their
+  neighbourhood in the sum of the frames, as RIPPLE finds and replaces them.</li>
+</ul>
+<p>The gain and dark conventions are those of
+<a href="https://doi.org/10.1038/nmeth.4193">MotionCor2</a> and
+<a href="https://doi.org/10.1107/S205225251801463X">RELION</a>; the hot-pixel detection and
+the defect fills come from <a href="https://github.com/Lucaslab-Berkeley/RIPPLE">RIPPLE</a>.</p>
+<h3 id="orientation">Orientation<a class="headerlink" href="#orientation" title="Permanent link">&para;</a></h3>
+<p>The detector corrections work on arrays and read no files. Frames are expected with row 0 at
+the bottom, as IMOD displays them and as MotionCor2, RELION and RIPPLE read them
+(TIFF frames flipped upside down, EER and MRC frames as stored). An EPU <code>.gain</code> is
+a TIFF; used with EER frames, it is read without the TIFF flip, as RELION and RIPPLE
+do.</p>
+<p>A reference is oriented onto the frames by a 2 x 2 signed permutation matrix <code>M</code>
+on <code>(y, x)</code> index vectors measured from the array centres:
+<code>oriented[i] = reference[M @ i]</code>. There are 8 such matrices: the identity, the
+flips along y and x, the transpose and their combinations. Take one from your
+MotionCor2 or RELION settings, or let the frames pick it:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">orientation</span> <span class="o">=</span> <span class="n">orientation_from_motioncor</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">flip</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">orientations</span><span class="p">,</span> <span class="n">correlations</span> <span class="o">=</span> <span class="n">find_reference_orientation</span><span class="p">(</span><span class="n">raw_frames</span><span class="p">,</span> <span class="n">gain</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">orientation</span> <span class="o">=</span> <span class="n">orientations</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># if correlations[0] stands clearly above the rest</span>
+</span></code></pre></div>
+<p>A defect mask has no orientation of its own: give it in the frames' orientation.</p>
+<h3 id="order-of-the-corrections">Order of the corrections<a class="headerlink" href="#order-of-the-corrections" title="Permanent link">&para;</a></h3>
+<p>The dark is subtracted before the gain is applied, <code>(raw - dark) * gain</code>, as in
+MotionCor2 and RELION. Raw frames are integers: convert them to floating point
+first. Hot pixels are found on the corrected frames.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_cryo_image_models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">Exposure</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">apply_gain</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">correct_defects</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">orient_reference</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">orientation_from_motioncor</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">remove_hot_pixels</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">subtract_dark</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">exposure</span> <span class="o">=</span> <span class="n">Exposure</span><span class="p">(</span><span class="n">frames</span><span class="o">=</span><span class="n">frames</span><span class="o">.</span><span class="n">float</span><span class="p">(),</span> <span class="n">pixel_spacing</span><span class="o">=</span><span class="mf">1.07</span><span class="p">,</span> <span class="n">dose_per_frame</span><span class="o">=</span><span class="mf">0.43</span><span class="p">)</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">orientation</span> <span class="o">=</span> <span class="n">orientation_from_motioncor</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">flip</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">dark</span> <span class="o">=</span> <span class="n">orient_reference</span><span class="p">(</span><span class="n">dark</span><span class="p">,</span> <span class="n">orientation</span><span class="p">)</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">gain</span> <span class="o">=</span> <span class="n">orient_reference</span><span class="p">(</span><span class="n">gain</span><span class="p">,</span> <span class="n">orientation</span><span class="p">)</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="n">frames</span> <span class="o">=</span> <span class="n">subtract_dark</span><span class="p">(</span><span class="n">exposure</span><span class="o">.</span><span class="n">frames</span><span class="p">,</span> <span class="n">dark</span><span class="p">)</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="n">frames</span> <span class="o">=</span> <span class="n">apply_gain</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">gain</span><span class="p">)</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="n">frames</span> <span class="o">=</span> <span class="n">correct_defects</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">defects</span><span class="p">)</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">frames</span> <span class="o">=</span> <span class="n">remove_hot_pixels</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="tilt-series">Tilt series<a class="headerlink" href="#tilt-series" title="Permanent link">&para;</a></h2>
+<p><code>TiltSeries</code> holds cryo-ET tilt series alignment geometry in PyTorch, and the
+package loads and preprocesses the raw tilt images it describes:</p>
+<ul>
+<li>loading alignment metadata from AreTomo (<code>.aln</code>), ETOMO directories and Warp
+  XML files using <a href="https://github.com/teamtomo/alnfile"><code>alnfile</code></a>,
+  <a href="https://github.com/teamtomo/etomofiles"><code>etomofiles</code></a> and <code>warpxmlfile</code></li>
+<li>storing tilt series alignment parameters: one rigid body per tilt (tilt angle, tilt
+  axis angle, x-tilt, translation, scale) and one per-series <code>stage2tomo</code> that places
+  the reconstruction relative to the specimen (see the <code>TiltSeries</code> docstring for the
+  spaces and gauge freedoms)</li>
+<li><code>provenance</code>: every loader records the loader, the source file, the teamtomo package
+  versions and, from a source checkout, the git commit</li>
+<li>computing projection matrices and projecting 3D points into 2D detector
+  coordinates</li>
+<li><code>load_tilt_series_images()</code>: loading the raw tilt images a <code>TiltSeries</code> points
+  to (<code>image_path</code>/<code>image_indices</code>), via <a href="https://github.com/ccpem/mrcfile"><code>mrcfile</code></a></li>
+<li><code>normalize_on_central_crop()</code> / <code>subtract_plane()</code>: normalization and linear
+  background subtraction building blocks</li>
+<li>
+<p><code>preprocess_tilt_series_images()</code>: a full per-image preprocessing pipeline -
+  background plane subtraction, a bandpass filter (mirror-padded and soft-masked
+  to suppress edge artifacts), and central-crop normalization</p>
+</li>
+<li>
+<p>per-tilt CTF parameters (<code>ts.ctf</code>, a <a href="https://github.com/teamtomo/teamtomo/tree/main/packages/primitives/torch-ctf"><code>torch_ctf.CTF</code></a>, loaded by
+  <code>from_warp_xml</code>), the defocus of 3D points in every tilt
+  (<code>calculate_defocus_at_points</code>) and 2D CTFs for the subtilts of 3D points
+  (<code>calculate_ctf_at_points</code>, via <a href="https://github.com/teamtomo/teamtomo/tree/main/packages/primitives/torch-ctf"><code>torch-ctf</code></a>)</p>
+</li>
+</ul>
+<p>All 3D/2D positions are in <code>zyx</code>/<code>yx</code> coordinates, in Angstroms, relative to the
+tomogram/detector center. Translations are stored in Angstroms as <code>(y, x)</code>.</p>
+<h3 id="ctf">CTF<a class="headerlink" href="#ctf" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch_cryo_image_models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">calculate_ctf_at_points</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">calculate_defocus_at_points</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">from_warp_xml</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">ts</span> <span class="o">=</span> <span class="n">from_warp_xml</span><span class="p">(</span><span class="s2">"TS_01.xml"</span><span class="p">)</span>  <span class="c1"># ts.ctf.defocus_um, ts.ctf.astigmatism_um, ... per tilt</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">defocus</span> <span class="o">=</span> <span class="n">calculate_defocus_at_points</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">points_zyx</span><span class="p">)</span>  <span class="c1"># (n_points, n_tilts), micrometres</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">ctf</span> <span class="o">=</span> <span class="n">calculate_ctf_at_points</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">points_zyx</span><span class="p">,</span> <span class="n">image_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="n">pixel_spacing</span><span class="o">=</span><span class="mf">6.0</span><span class="p">)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># (n_points, n_tilts, 64, 33): rfft layout, DC at [0, 0]</span>
+</span></code></pre></div>
+<p>Defocus and astigmatism are in micrometres (underfocus positive); astigmatism is
+<code>(defocus_u - defocus_v) / 2</code>, its angle in degrees from x towards +y (rows), phase
+shift in degrees. <code>ts.ctf.defocus_um[t]</code> is the defocus at microscope z = 0 (the height
+of the stage origin: the tomogram centre, unless <code>stage2tomo</code> has a translation); a point at height z Angstroms, +z
+towards the electron source, has defocus <code>ts.ctf.defocus_um[t] - 1e-4 * z</code>. The CTF
+uses torch-ctf's sign: <code>-amplitude_contrast</code> at zero frequency, the negative of
+RELION's. Dose weighting and higher-order aberrations are not included. See
+<a href="ctf_conventions/">docs/ctf_conventions.md</a>.</p>
+<p>A tilt series can also be built from the CTFs fitted to its exposures, each at its
+image centre. Passing <code>exposures</code> (one <code>Exposure</code> per tilt, usually without frames) and
+no <code>ctf</code> fills <code>ts.ctf</code> from them: an exposure's defocus becomes the defocus at
+microscope z = 0 by adding <code>1e-4 * z</code>, with z the height of the point of the
+tomogram's central plane at that tilt's image centre (<code>ts.image_centre_points()</code>).
+Those points then have exactly the fitted defocus in <code>calculate_defocus_at_points</code>.</p>
+<h3 id="reconstruction">Reconstruction<a class="headerlink" href="#reconstruction" title="Permanent link">&para;</a></h3>
+<p>Subtilt/subvolume extraction and full volume reconstruction live in
+<a href="../../algorithms/torch-reconstruct-tomogram/"><code>torch-reconstruct-tomogram</code></a>.
+See the <a href="#example-gallery"><code>examples/</code></a> folder for loading a tilt series from AreTomo
+output.</p>
+<h2 id="example-gallery">Example gallery<a class="headerlink" href="#example-gallery" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="examples/load_from_aretomo/">Load a tilt series from AreTomo output</a></li>
+</ul>
+<h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
+<p>This project is licensed under the BSD 3-Clause License - see the LICENSE file
+for details.</p>
 
 
 
@@ -8148,7 +8485,7 @@ Replace the paths and pixel spacing with your own.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../api/" class="md-footer__link md-footer__link--prev" aria-label="Previous: API reference">
+          <a href="../torch-calculate-electrostatic-potential/api/" class="md-footer__link md-footer__link--prev" aria-label="Previous: API reference">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8165,13 +8502,13 @@ Replace the paths and pixel spacing with your own.</p>
         
         
           
-          <a href="../../../torch-transform-image/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="./ctf_conventions/" class="md-footer__link md-footer__link--next" aria-label="Next: CTF conventions in torch-cryo-image-models">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                CTF conventions in torch-cryo-image-models
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -8232,10 +8569,10 @@ Replace the paths and pixel spacing with your own.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
     

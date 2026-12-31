@@ -280,6 +280,18 @@
         <loc>https://teamtomo.org/docs/primitives/torch-calculate-electrostatic-potential/api/</loc>
       </url>
       <url>
+        <loc>https://teamtomo.org/docs/primitives/torch-cryo-image-models/</loc>
+      </url>
+      <url>
+        <loc>https://teamtomo.org/docs/primitives/torch-cryo-image-models/api/</loc>
+      </url>
+      <url>
+        <loc>https://teamtomo.org/docs/primitives/torch-cryo-image-models/ctf_conventions/</loc>
+      </url>
+      <url>
+        <loc>https://teamtomo.org/docs/primitives/torch-cryo-image-models/examples/load_from_aretomo/</loc>
+      </url>
+      <url>
         <loc>https://teamtomo.org/docs/primitives/torch-ctf/</loc>
       </url>
       <url>
@@ -392,9 +404,6 @@
       </url>
       <url>
         <loc>https://teamtomo.org/docs/primitives/torch-tilt-series/api/</loc>
-      </url>
-      <url>
-        <loc>https://teamtomo.org/docs/primitives/torch-tilt-series/examples/load_from_aretomo/</loc>
       </url>
       <url>
         <loc>https://teamtomo.org/docs/primitives/torch-transform-image/</loc>
