@@ -8684,6 +8684,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mojo-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mojo packages
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#citationcff" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -8820,6 +8831,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mojo-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mojo packages
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -9037,6 +9059,46 @@ It will still be tested, but will not be tagged or published:</p>
 Remove one that has never been published, because <code>pip install teamtomo</code> would not resolve.
 Deploy skips the tests of held-back packages, since the <code>teamtomo</code> meta-package may not
 install them; CI still runs them.</p>
+<h2 id="mojo-packages">Mojo packages<a class="headerlink" href="#mojo-packages" title="Permanent link">&para;</a></h2>
+<p>The packages in <code>packages/mojo/</code> are published to the conda channel
+<a href="https://prefix.dev/channels/mojo-forge">mojo-forge</a> by <code>mojo-packages.yml</code>, separately
+from the Python packages. Set the version in the package's <code>conda.recipe/recipe.yaml</code>,
+merge, then push a tag with the same version:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>mojo-eerfile-v0.1.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Release the Mojo package eerfile 0.1.0"</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>git<span class="w"> </span>push<span class="w"> </span>upstream<span class="w"> </span>mojo-eerfile-v0.1.0
+</span></code></pre></div>
+<p>Before the first release of a package, claim its name at
+<a href="https://prefix.dev/channels/mojo-forge/claim">https://prefix.dev/channels/mojo-forge/claim</a>, which also allows the workflow to publish it:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package name</td>
+<td><code>&lt;package&gt;</code></td>
+</tr>
+<tr>
+<td>Owner</td>
+<td><code>teamtomo</code></td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><code>teamtomo</code></td>
+</tr>
+<tr>
+<td>Workflow file</td>
+<td><code>mojo-packages.yml</code></td>
+</tr>
+<tr>
+<td>Environment</td>
+<td><code>mojo-forge</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="citationcff">CITATION.cff<a class="headerlink" href="#citationcff" title="Permanent link">&para;</a></h2>
 <p>The author list is refreshed by the <code>Update CITATION authors</code> workflow, which runs monthly and opens a pull request.
 It is deliberately <strong>not</strong> part of the release path: it used to run mid-release and could abort a release before any package was tagged.</p>
