@@ -8715,6 +8715,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#speed-on-gpus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Speed on GPUs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-the-score-means" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -8990,6 +9001,16 @@ Set <code>TORCH_ESTIMATE_TOMOGRAM_MISALIGNMENT_CACHE</code> to use another direc
 pixel spacing; it is resampled to 10 Å/px. easymode recommends against denoised
 or otherwise filtered volumes, because the network was trained on raw
 reconstructions.</p>
+<h2 id="speed-on-gpus">Speed on GPUs<a class="headerlink" href="#speed-on-gpus" title="Permanent link">&para;</a></h2>
+<p>On CUDA and MPS, <code>96^3</code> patches run on Mojo kernels that fuse each block's convolution,
+normalisation and activation, in both the forward pass and the gradient with
+respect to the patch. They need frozen weights, as <code>load_pretrained_model</code> returns
+them, and give first derivatives only. Everything else (CPU, other patch
+sizes, training the network) runs in plain PyTorch.</p>
+<p>The kernels have been tested on MPS but not on CUDA, where they give a warning. To run
+everything in plain PyTorch, set an environment variable:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">TORCH_ESTIMATE_TOMOGRAM_MISALIGNMENT_KERNELS</span><span class="o">=</span>off
+</span></code></pre></div>
 <h2 id="what-the-score-means">What the score means<a class="headerlink" href="#what-the-score-means" title="Permanent link">&para;</a></h2>
 <ol>
 <li>The tomogram is resampled to 10 Å/px (linear interpolation, as <code>scipy.ndimage.zoom(order=1)</code>).</li>
@@ -9109,7 +9130,7 @@ as the easymode docs ask. The same information is available in code as
 MissAlignment's BSD-3 architecture. easymode's GPL code was used only as an
 external reference for checking parity and is not included.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-estimate-tomogram-misalignment
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>torch-estimate-tomogram-misalignment
 </span></code></pre></div>
 
 
