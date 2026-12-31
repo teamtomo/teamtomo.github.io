@@ -7792,6 +7792,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#binned-tomograms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Binned tomograms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#agreement-with-easymode" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -7987,9 +7998,12 @@ network is made for you, by a hand-curated table.</p>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">pixel_spacing</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">citation</span><span class="p">)</span>
 </span></code></pre></div>
 <ul>
-<li>Input: a <code>(d, h, w)</code> tensor and its pixel spacing in Å. The tomogram is
-  resampled to the network's pixel spacing and the result is resampled back,
-  so the output matches the input voxel for voxel.</li>
+<li>Input: a <code>(d, h, w)</code> tensor and its pixel spacing in Å, at any pixel
+  spacing. The tomogram is resampled to the network's pixel spacing and the
+  result is resampled back, so the output matches the input voxel for voxel.
+  XY goes to the network's own pixel spacing (10–50 Å), and slices further
+  apart than 10 Å to 10 Å, the slice spacing of easymode's training data (see
+  <a href="#binned-tomograms">Binned tomograms</a>).</li>
 <li>Output: float32 probabilities in [0, 1], or a boolean mask
   (<code>probabilities &gt; threshold</code>; by default each feature's
   <code>default_threshold</code>). The output is on the input's device.</li>
@@ -8096,16 +8110,17 @@ sites that have one of the 50 highest peaks of their tomogram within 20 nm:</p>
   residual U-Net with GroupNorm (sv3-3d). They are written in PyTorch from the layer configuration
   stored in the weight files. The weights are read with <code>h5py</code>; nothing is
   unpickled and TensorFlow is not needed.</li>
-<li><strong>Inference.</strong> The sv2 networks run the way <code>ais segment</code> runs them: XY-only
-  resampling, slab or 2.5D inference, up to 8-fold TTA. The sv3 networks run the
+<li><strong>Inference.</strong> The sv2 networks run the way <code>ais segment</code> runs them: XY
+  resampling, slab or 2.5D inference, up to 8-fold TTA. z is also resampled, to
+  10 Å if it is coarser, which Ais does not do (<code>z_spacing=None</code> turns this off). The sv3 networks run the
   way <code>easymode segment</code> runs them: 3D resampling, tiles of (160, 256, 256) (or (96, 192, 192) on Apple GPUs), up
   to 16-fold TTA. Normalisation, resampling, padding and tiling follow easymode,
-  so outputs match easymode's.</li>
+  so outputs match easymode's (for sv2 networks, with <code>z_spacing=None</code>).</li>
 <li><strong>Membrane complexes.</strong> A smaller 2.5D U-Net of the same family (centre-2.5d)
   runs on 5 nm Z slabs every 3 nm, contrast-stretched and resampled to
   10 Å/px, in tiles of 640 px, with the same up to 8-fold TTA. Its weights are a
   torch state dict, loaded with <code>weights_only=True</code>, from their own repository.
-  <code>tile_size</code> and <code>tile_overlap</code> do not apply.</li>
+  <code>tile_size</code>, <code>tile_overlap</code> and <code>z_spacing</code> do not apply.</li>
 <li><strong>Weights.</strong> Downloaded on first use with <a href="https://www.fatiando.org/pooch">pooch</a>
   from <a href="https://huggingface.co/mgflast/easymode-v2"><code>mgflast/easymode-v2</code></a> at a
   pinned revision, and checked against their sha256. Files are cached in
@@ -8113,6 +8128,100 @@ sites that have one of the 50 highest peaks of their tomogram within 20 nm:</p>
   <code>$TORCH_SEGMENT_TOMOGRAM_CACHE</code> if that is set. sv2 files are 78 MB (3D) or
   175 MB (2.5D); sv3 files are 516 MB.</li>
 </ul>
+<h2 id="binned-tomograms">Binned tomograms<a class="headerlink" href="#binned-tomograms" title="Permanent link">&para;</a></h2>
+<p>All easymode networks were trained on slices 10 Å apart; for networks at 20,
+30 or 50 Å/px only XY was binned. easymode and Ais currently (December 2026)
+resample inputs to sv2 networks in XY only, so a tomogram binned past 10 Å/px
+reaches them with squashed z, and several of them then miss much of what they
+find at 10 Å/px. <code>predict_probabilities</code> and <code>predict_mask</code> therefore resample z to 10 Å for sv2 networks if it is coarser, and back afterwards. Pass
+<code>z_spacing=None</code> to leave z as it is, as they do. sv3 networks are not affected:
+they resample all three axes to 10 Å.</p>
+<p>On EMPIAR-10499 TS_05 and TS_09, reconstructed with torch-reconstruct-tomogram
+at 10, 20 and 40 Å/px, the share of the volume <code>void</code> leaves as sample was:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>10 Å/px</th>
+<th>20 Å/px</th>
+<th>40 Å/px</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>z left as it is (easymode)</td>
+<td>41%, 19%</td>
+<td>33%, 4%</td>
+<td>6%, 0%</td>
+</tr>
+<tr>
+<td>z resampled to 10 Å (default)</td>
+<td>41%, 19%</td>
+<td>42%, 22%</td>
+<td>44%, 22%</td>
+</tr>
+</tbody>
+</table>
+<p>At 40 Å/px the resampled masks agree with the 10 Å/px ones with Dice 0.76 and
+0.77; without resampling, 0.26 and 0.</p>
+<p>Six 10 Å/px tomograms from the CZI cryoET data portal (datasets 10476, 10522
+and 10534), binned by mean pooling: Dice against the same network's output on
+the unbinned tomogram, with z left as it is → resampled.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2× (20 Å/px)</th>
+<th>4× (40 Å/px)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>actin</td>
+<td>0.66 → 0.83</td>
+<td>0.02 → 0.54</td>
+</tr>
+<tr>
+<td>cytoplasm</td>
+<td>0.84 → 0.91</td>
+<td>0.64 → 0.83</td>
+</tr>
+<tr>
+<td>ice_particle</td>
+<td>0.74 → 0.62</td>
+<td>0.26 → 0.52</td>
+</tr>
+<tr>
+<td>membrane</td>
+<td>0.50 → 0.89</td>
+<td>0.01 → 0.62</td>
+</tr>
+<tr>
+<td>mitochondrion</td>
+<td>0.95 → 0.97</td>
+<td>0.90 → 0.94</td>
+</tr>
+<tr>
+<td>npc</td>
+<td>0.41 → 0.88</td>
+<td>0.00 → 0.90</td>
+</tr>
+<tr>
+<td>nucleus</td>
+<td>0.91 → 0.92</td>
+<td>0.81 → 0.79</td>
+</tr>
+<tr>
+<td>void</td>
+<td>0.84 → 0.93</td>
+<td>0.90 → 0.90</td>
+</tr>
+</tbody>
+</table>
+<p>Resampling helps most networks, but <code>ice_particle</code> gets worse at 2×.</p>
+<p>Tomograms finer than 10 Å/px keep their slices, because resampling can hurt
+there: at 6.8 Å/px, <code>void</code>'s agreement with its 10 Å/px result fell from 0.93
+to 0.83 (TS_05) and from 0.76 to 0.24 (TS_09).</p>
 <h2 id="agreement-with-easymode">Agreement with easymode<a class="headerlink" href="#agreement-with-easymode" title="Permanent link">&para;</a></h2>
 <p>The slow tests compare against outputs of the original TensorFlow code on a
 crop of <a href="https://cryoetdataportal.czscience.com">CZI cryoET data portal</a>

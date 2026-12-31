@@ -8665,9 +8665,9 @@ up at the limit of its range give a warning.</p>
 
         <p>Mask the sample in a tomogram: every voxel that is not void.</p>
 <p>Uses the <code>void</code> network of torch-segment-tomogram (easymode, by Mart
-So-Last), which finds the regions outside the sample. The network resamples a
-tomogram in y and x but not in z, and works best with slices 10 Å apart, so
-coarser tomograms are interpolated in z first.</p>
+So-Last), which finds the regions outside the sample. The network works best
+with slices 10 Å apart, so coarser tomograms are interpolated in z first.
+Finer ones keep their slices.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
