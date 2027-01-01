@@ -8956,9 +8956,9 @@ super-resolution, and yields the groups one at a time, as <code>(h, w)</code> te
 </span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="c1"># any groups of frames (e.g. grouped by dose, or skipping some frames)</span>
 </span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="n">groups</span> <span class="o">=</span> <span class="n">eerfile</span><span class="o">.</span><span class="n">render_frame_groups</span><span class="p">(</span><span class="s2">"movie.eer"</span><span class="p">,</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">]])</span>
 </span></code></pre></div>
-<p>Each kernel launch decodes <code>batch_size</code> groups at once into a new tensor, and
-the iterator yields views of it. A group you keep stays valid after later
-launches (no buffer is reused), and a launch's memory is freed once you hold
+<p>Each kernel launch decodes <code>batch_size</code> groups at once into a tensor, and the
+iterator yields views of it. A group you keep stays valid after later launches.
+On the CPU, a launch's memory is used again by later ones, once you hold
 none of its groups. The iterator has a <code>len()</code> and the <code>shape</code> of the whole
 stack.</p>
 <p>With <code>out=</code> (a contiguous tensor of that <code>shape</code>, and of the call's <code>dtype</code>
@@ -8998,8 +8998,8 @@ twice the memory, and copies them.</p>
 </tr>
 <tr>
 <td><code>batch_size</code></td>
-<td><code>8</code></td>
-<td>groups decoded per launch; <code>None</code> for all at once (see <a href="#batch-size">Batch size</a>)</td>
+<td><code>"auto"</code></td>
+<td>groups decoded per launch: 8 on a GPU, 2 to 8 on the CPU; <code>None</code> for all at once (see <a href="#batch-size">Batch size</a>)</td>
 </tr>
 <tr>
 <td><code>dtype</code></td>
@@ -9352,6 +9352,56 @@ movie, all groups in one launch, <code>out=</code>, float32, median of 8 runs ea
 <p>Before, the GPU path read the span of the frames into memory rather than
 mapping it, after walking the IFD chain on disk.</p>
 <h3 id="batch-size">Batch size<a class="headerlink" href="#batch-size" title="Permanent link">&para;</a></h3>
+<p>By default a launch on a GPU renders 8 groups, and one on the CPU about 32 frames, but
+at least 2 groups and at most 8. On the CPU, a loop that keeps no group needs the memory
+of two launches, which they use in turn: setting up new memory takes longer than decoding
+into it, so small launches are faster. Milliseconds for the whole movie in the page
+cache, float32, 24 threads of a 48-core Linux machine that was in use, medians, by
+<code>batch_size</code> (groups of 20 frames, for which the default is 2):</p>
+<table>
+<thead>
+<tr>
+<th>movie</th>
+<th>factor</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2 *</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">8, new memory for each launch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>371 frames, 145 MB</td>
+<td>1x</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">182</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">301</td>
+</tr>
+<tr>
+<td>371 frames, 145 MB</td>
+<td>2x</td>
+<td style="text-align: right;">261</td>
+<td style="text-align: right;">310</td>
+<td style="text-align: right;">444</td>
+<td style="text-align: right;">672</td>
+<td style="text-align: right;">740</td>
+</tr>
+<tr>
+<td>819 frames, 177 MB</td>
+<td>1x</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">380</td>
+<td style="text-align: right;">609</td>
+</tr>
+</tbody>
+</table>
+<p>The rest of this section was measured on an M4 Pro before memory was used again, when
+the default was 8 everywhere.</p>
 <p>The same movie streamed in groups of 9 frames (41 groups, float32, 67 MB a
 group at 1x), each group dropped once the loop has it. Best of 10 warm runs
 (5 at 4x). Peak memory is above what the process held before the first run.
@@ -9512,7 +9562,7 @@ again); its GPU memory is from a later run.</p>
   and macOS does that more slowly for some sizes (<code>batch_size</code> 3 to 8 at 1x).</li>
 <li>On an Apple GPU at 1x, larger batches are up to 1.4x faster (fewer launches
   and uploads). At 4x the work per group hides that, and they gain under 10%.</li>
-<li>The default, 8, holds 0.5 GB per launch at 1x (about 1 GB at the peak) and
+<li>A batch of 8 holds 0.5 GB per launch at 1x (about 1 GB at the peak) and
   gets most of the GPU's gain from batching. At 4x a launch of 8 is 8.6 GB:
   pass <code>batch_size=1</code> there to keep memory to about two groups.</li>
 </ul>
@@ -9614,11 +9664,14 @@ memory map, which takes about 1 ms for 371 frames. tifffile takes 10 to 15 ms.
 The metadata XML is parsed by tifffile's <code>eer_xml_metadata</code>.</p>
 <p><strong>I/O.</strong> There is one way to read, tuned for a movie that is read once. When a
 call uses every frame, the whole file is read into memory in parallel 8 MB
-chunks and its TIFF structure is parsed from there. Walking the IFD chain on
+chunks and its TIFF structure is parsed from there. <code>render_groups</code> doesn't wait for all
+of it: it walks the IFD chain on disk meanwhile, and each launch waits for the chunks
+with its own frames. Walking the IFD chain on
 disk instead takes one small read per frame, each waiting for the last: 16 to 46
 ms on a cold file, against about 1 ms in memory. For some of the frames
 (<code>start</code>, <code>stop</code>, <code>read_frames</code>, <code>render_frame_groups</code>), and for files over 1 GiB,
-the chain is walked on disk and each launch reads the span of its frames. The
+the chain is walked on disk and the span of a launch's frames is read, for
+<code>render_groups</code> while the launch before it is rendered. The
 compressed bytes are held until the last launch. The file is read whole only
 if the Mojo CPU kernels load, and is dropped as soon as its frames turn out to
 need the reference decoder (several strips per frame), which reads the file
